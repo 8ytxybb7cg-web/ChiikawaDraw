@@ -3,8 +3,8 @@
   "short_name": "掛件收藏",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#f5c0c8",
-  "background_color": "#f5c0c8",
+  "theme_color": "#f4a9b8",
+  "background_color": "#f4a9b8",
   "icons": [
     {
       "src": "icon.png",
