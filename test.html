@@ -16,7 +16,7 @@
 --white:#fff; --shadow:0 4px 20px rgba(180,100,110,.10); --amber:#b97a1e; --amber-soft:#fdf3e0;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--cream);color:var(--text);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--cream);color:var(--text);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .top-header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1.5px solid var(--border);min-height:50px;display:flex;align-items:center;gap:8px;padding:8px 16px;box-shadow:0 2px 12px rgba(215,116,133,.08)}
 .header-icon{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .header-title{font-weight:700;font-size:14px;color:var(--accent);letter-spacing:.5px}
@@ -75,8 +75,61 @@ summary{font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;paddin
 .error-box{margin:16px;background:#fff3f3;border:1.5px solid #f3c2c2;border-radius:16px;padding:16px;font-size:13px;line-height:1.8;color:#8a3a3a}
 footer{margin:8px 16px 0;text-align:center;font-size:11.5px;color:var(--text-soft);line-height:1.9}
 footer a{color:var(--accent)}
-.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:99999;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:99999;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 原版 BOTTOM TABS ===== */
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;z-index:4000;background:var(--white);border-top:1.5px solid var(--border);display:flex;justify-content:space-around;align-items:center;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(180,100,110,.08)}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 0;color:var(--text-soft);transition:color .2s;background:none;border:none;font-family:inherit}
+.nav-tab.active{color:var(--accent)}
+.nav-tab svg{width:22px;height:22px}
+.nav-tab span{font-size:10px;font-weight:600}
+.page{display:none;padding-bottom:20px}
+.page.active{display:block}
+/* ===== 原版 COLLECTION header/tabs ===== */
+.collection-header{padding:16px 16px 8px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:50px;z-index:100}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--warm);border-radius:12px;padding:8px 12px;border:1.5px solid var(--border)}
+.search-bar input{flex:1;border:none;background:none;outline:none;font-size:14px;color:var(--text);font-family:inherit;min-width:0}
+.search-bar input::placeholder{color:var(--text-soft)}
+.collection-tabs{display:flex;gap:6px;padding:12px 0 4px;overflow-x:auto;scrollbar-width:none}
+.collection-tabs::-webkit-scrollbar{display:none}
+.coll-tab{flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--text-soft);background:var(--white);transition:all .2s;font-family:inherit}
+.coll-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.coll-count{margin:12px 16px;font-size:11.5px;color:var(--text-soft);text-align:center}
+/* ===== 原版 recent ===== */
+.section-card{margin:0 16px 16px;background:var(--white);border-radius:16px;padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.section-card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px}
+.recent-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.recent-list::-webkit-scrollbar{display:none}
+.recent-item{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.recent-item img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--warm);border:1.5px solid var(--border)}
+.recent-item-date{font-size:10px;color:var(--text-soft)}
+.recent-empty{font-size:13px;color:var(--text-soft);text-align:center;padding:10px 0}
+/* ===== 原版 CALENDAR ===== */
+.calendar-wrap{padding:16px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-month-title{font-size:16px;font-weight:700}
+.cal-nav-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text-soft);font-family:inherit}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-label{text-align:center;font-size:11px;color:var(--text-soft);font-weight:600;padding:4px 0}
+.cal-cell{aspect-ratio:1;border-radius:10px;border:1px solid var(--border);background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;padding:2px}
+.cal-cell.empty{background:transparent;border-color:transparent;cursor:default}
+.cal-cell.today{border-color:var(--accent);background:var(--accent-soft)}
+.cal-cell.has-entry{border-color:var(--accent-light)}
+.cal-cell .cal-date{font-size:10px;color:var(--text-soft);font-weight:600;align-self:flex-start;margin-left:4px}
+.cal-cell img{width:70%;height:70%;object-fit:contain;border-radius:6px}
+.cal-note{text-align:center;font-size:11.5px;color:var(--text-soft);margin-top:14px;line-height:1.7}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:8999;display:none}
+.modal-overlay.open{display:block}
+.cal-detail-modal{position:fixed;bottom:0;left:0;width:100%;z-index:9000;background:var(--white);border-radius:24px 24px 0 0;padding:20px 24px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.15);transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.cal-detail-modal.open{transform:translateY(0)}
+.cal-modal-drag{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.cal-modal-content{display:flex;gap:16px;align-items:center}
+.cal-modal-img{width:80px;height:80px;object-fit:contain;border-radius:14px;background:var(--warm);border:1.5px solid var(--border)}
+.cal-modal-info{flex:1}
+.cal-modal-info h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.cal-modal-info p{font-size:13px;color:var(--text-soft);margin:0 0 2px}
+.cal-modal-info .cal-modal-role{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -86,11 +139,6 @@ footer a{color:var(--accent)}
 <span class="test-badge">測試版</span>
 </div>
 
-<div class="hero">
-<h1>吊娃圖鑑測試版 🎀</h1>
-<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，只顯示「吊娃」；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>
-<p id="updated-line" style="margin-top:6px"></p>
-</div>
 
 <div id="app">
 <div class="loading" id="loading">載入緊吊娃目錄同收藏紀錄…🌸</div>
@@ -100,6 +148,25 @@ footer a{color:var(--accent)}
 資料來源：<a href="https://jiwusales.github.io/jiwusales_chiikawa/" target="_blank" rel="noopener">JIWU寶寶圖鑑</a>、<a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank" rel="noopener">JIWU自嘲熊圖鑑</a>（目錄及圖片）<br>
 測試版只讀取資料，唔會寫入 Supabase；正式版頁面不受影響。
 </footer>
+
+<div class="bottom-nav">
+<button class="nav-tab active" id="nav-home" onclick="showPage('home')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+<span>首頁</span></button>
+<button class="nav-tab" id="nav-collection" onclick="showPage('collection')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<span>收藏圖鑑</span></button>
+<button class="nav-tab" id="nav-calendar" onclick="showPage('calendar')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+<span>掛件月曆</span></button>
+</div>
+<div class="modal-overlay" id="cal-modal-overlay" onclick="closeCalModal()"></div>
+<div class="cal-detail-modal" id="cal-detail-modal">
+<div class="cal-modal-drag"></div>
+<div class="cal-modal-content">
+<img class="cal-modal-img" id="cal-modal-img" src="" alt="">
+<div class="cal-modal-info"><h3 id="cal-modal-name"></h3><p id="cal-modal-date"></p><p id="cal-modal-role" class="cal-modal-role"></p><p>測試版只讀，唔可以喺度刪除紀錄</p></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -131,6 +198,12 @@ var catalogue = {};  // 角色名 -> [全部類型 items]（畀對數報告用�
 var diaoByChar = {}; // 角色名 -> [吊娃 items]
 var ownedKeys = [];  // Supabase item_key 清單
 var historyDates = []; // Supabase 抽選紀錄日期（只讀，計連續天數）
+var historyEntries = []; // 完整抽選紀錄（月曆/最近紀錄，只讀）
+var updatedLine = '';
+var currentPage = 'home';
+var collRoleKey = 'chii'; // 收藏圖鑑單選角色（原版）
+var calYear = new Date().getFullYear();
+var calMonth = new Date().getMonth();
 var matchExact = [], matchFuzzy = [], matchUnmatched = [];
 var ownedItemIds = {}; // item.id -> 'exact' | 'fuzzy'
 var selectedRoles = {}; // key -> true（多選，預設全選，同原版一樣）
@@ -238,7 +311,11 @@ return streak;
 function render(){
 var app = document.getElementById('app');
 var matchedOwned = matchExact.length + matchFuzzy.length;
-var html = '';
+var html = '<div class="page'+(currentPage==='home' ? ' active' : '')+'" id="page-home">'
++ '<div class="hero"><h1>吊娃圖鑑測試版 🎀</h1>'
++ '<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，只顯示「吊娃」；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>'
++ (updatedLine ? '<p style="margin-top:6px">'+esc(updatedLine)+'</p>' : '')
++ '</div>';
 
 // 上方一個大框：已擁有 / 圖鑑總數 / 連續天數（原版設計）
 html += '<div class="stats-bar">'
@@ -266,11 +343,38 @@ html += '<div class="card draw-card"><h2>今日掛邊隻？🎲</h2>'
 + '<div class="draw-result" id="draw-result"></div>'
 + '<div class="draw-note">喺上面揀咗嘅角色入面抽；測試版抽選唔會儲存去 Supabase，唔影響正式版紀錄。</div></div>';
 
-html += '<div class="controls">'
+// 最近掛件紀錄（原版首頁）
+var recent = historyEntries.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,10);
+html += '<div class="section-card"><div class="section-card-title">最近掛件紀錄</div>';
+if(recent.length){
+html += '<div class="recent-list">' + recent.map(function(h){
+var d = new Date(h.date+'T00:00:00');
+return '<div class="recent-item"><img src="'+esc(historyImg(h))+'" alt="'+esc(h.item_name||'')+'" onerror="this.style.opacity=0.15">'
++ '<div class="recent-item-date">'+(d.getMonth()+1)+'/'+d.getDate()+'</div></div>';
+}).join('') + '</div>';
+}else{
+html += '<div class="recent-empty">還未有紀錄，快去抽選吧！</div>';
+}
+html += '</div>';
+
+html += '</div>'; // /page-home
+
+// ===== 收藏圖鑑（原版：搜尋＋角色文字 tab 單選）=====
+html += '<div class="page'+(currentPage==='collection' ? ' active' : '')+'" id="page-collection">'
++ '<div class="collection-header">'
++ '<div class="search-bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a07070" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
++ '<input type="text" id="search" placeholder="搜尋公仔名稱…" value="'+esc(searchText)+'"></div>'
++ '<div class="collection-tabs" id="collection-tabs">'
++ ROLES.map(function(r){
+return '<button class="coll-tab'+(collRoleKey===r.key ? ' active' : '')+'" data-coll-role="'+r.key+'">'+esc(r.name)+'</button>';
+}).join('')
++ '</div></div>'
++ '<div class="coll-count" id="coll-count"></div>';
+
+html += '<div class="controls" style="margin-top:4px">'
 + '<button class="chip'+(filterMode==='all' ? ' active' : '')+'" data-filter="all">全部</button>'
 + '<button class="chip'+(filterMode==='owned' ? ' active' : '')+'" data-filter="owned">只睇已擁有</button>'
 + '<button class="chip'+(filterMode==='notowned' ? ' active' : '')+'" data-filter="notowned">只睇未擁有</button>'
-+ '<input class="search" id="search" type="search" placeholder="搜尋名稱…" value="'+esc(searchText)+'">'
 + '</div>';
 
 html += '<div id="grid-wrap"></div>';
@@ -304,9 +408,21 @@ html += '<details><summary>jiwu 目錄搵唔到（'+notFound.length+' 件）</su
 + '</div></details>';
 }
 html += '</div>';
+html += '</div>'; // /page-collection
+
+// ===== 掛件月曆（原版）=====
+html += '<div class="page'+(currentPage==='calendar' ? ' active' : '')+'" id="page-calendar">'
++ '<div class="calendar-wrap">'
++ '<div class="cal-header"><button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>'
++ '<div class="cal-month-title" id="cal-month-title"></div>'
++ '<button class="cal-nav-btn" onclick="changeMonth(1)">›</button></div>'
++ '<div class="cal-grid" id="cal-grid"></div>'
++ '<div class="cal-note">撳有圖嗰日可以睇當日掛件；測試版只讀，唔可以喺度刪除或者新增紀錄。</div>'
++ '</div></div>';
 
 app.innerHTML = html;
 renderGrid();
+renderCalendar();
 bindEvents();
 }
 
@@ -324,10 +440,10 @@ line.innerHTML = selectedRoleList().map(function(r){
 return esc(r.name)+' '+ownedCountForRole(r)+'/'+(diaoByChar[r.name]||[]).length;
 }).join('・');
 }
-var items = [];
-selectedRoleList().forEach(function(r){
-items = items.concat(diaoByChar[r.name]||[]);
-});
+var collRole = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
+var items = (diaoByChar[collRole.name]||[]).slice();
+var cc = document.getElementById('coll-count');
+if(cc) cc.textContent = collRole.name+'吊娃 '+items.length+' 件・已擁有 '+ownedCountForRole(collRole)+' 件';
 if(filterMode==='owned') items = items.filter(function(it){ return ownedItemIds[it.id]; });
 if(filterMode==='notowned') items = items.filter(function(it){ return !ownedItemIds[it.id]; });
 if(searchText){
@@ -372,6 +488,13 @@ document.querySelectorAll('.chip[data-filter]').forEach(function(b){ b.classList
 renderGrid();
 });
 });
+document.querySelectorAll('.coll-tab').forEach(function(tab){
+tab.addEventListener('click', function(){
+collRoleKey = tab.getAttribute('data-coll-role');
+document.querySelectorAll('.coll-tab').forEach(function(t){ t.classList.toggle('active', t===tab); });
+renderGrid();
+});
+});
 var search = document.getElementById('search');
 if(search) search.addEventListener('input', function(){ searchText = search.value.trim(); renderGrid(); });
 
@@ -390,6 +513,78 @@ box.innerHTML = '<img src="'+esc(pick.img)+'" alt="'+esc(pick.name)+'">'
 + '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有吊娃入面抽（測試，唔儲存）</div>';
 try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()})); }catch(e){}
 });
+}
+
+// ===== 底部三分頁（原版 showPage）=====
+function showPage(page){
+currentPage = page;
+document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active'); });
+var pg = document.getElementById('page-'+page); if(pg) pg.classList.add('active');
+var nv = document.getElementById('nav-'+page); if(nv) nv.classList.add('active');
+if(page==='calendar') renderCalendar();
+window.scrollTo(0,0);
+}
+// 抽選紀錄圖片：優先對返 jiwu 目錄圖，對唔到用紀錄本身張圖
+function historyImg(h){
+var role = ROLES.filter(function(r){ return r.key===h.role_key; })[0];
+if(role && h.item_name){
+var diao = diaoByChar[role.name]||[];
+var exact = diao.filter(function(it){ return it.name===h.item_name; })[0];
+if(exact && exact.img) return exact.img;
+var nn = norm(h.item_name);
+var fuzzy = diao.filter(function(it){ var rn=norm(it.name); return rn && nn && (rn.indexOf(nn)>=0 || nn.indexOf(rn)>=0); })[0];
+if(fuzzy && fuzzy.img) return fuzzy.img;
+}
+return h.item_img || '';
+}
+// ===== 掛件月曆（原版 renderCalendar，唯讀版）=====
+function renderCalendar(){
+var title = document.getElementById('cal-month-title');
+var grid = document.getElementById('cal-grid');
+if(!title || !grid) return;
+title.textContent = calYear + ' 年 ' + (calMonth+1) + ' 月';
+var dayLabels = ['日','一','二','三','四','五','六'];
+var html = dayLabels.map(function(d){ return '<div class="cal-day-label">'+d+'</div>'; }).join('');
+var firstDay = new Date(calYear, calMonth, 1).getDay();
+var daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+var today = new Date();
+for(var i=0;i<firstDay;i++) html += '<div class="cal-cell empty"></div>';
+for(var d=1; d<=daysInMonth; d++){
+var ds = dateStr(new Date(calYear, calMonth, d));
+var isToday = (calYear===today.getFullYear() && calMonth===today.getMonth() && d===today.getDate());
+var entry = historyEntries.filter(function(h){ return h.date===ds; })[0];
+if(entry){
+html += '<div class="cal-cell has-entry'+(isToday?' today':'')+'" onclick="openCalModal(\''+ds+'\')">'
++ '<div class="cal-date">'+d+'</div>'
++ '<img src="'+esc(historyImg(entry))+'" alt="'+esc(entry.item_name||'')+'" onerror="this.style.opacity=0.15"></div>';
+}else{
+html += '<div class="cal-cell'+(isToday?' today':'')+'"><div class="cal-date">'+d+'</div></div>';
+}
+}
+grid.innerHTML = html;
+}
+function changeMonth(delta){
+calMonth += delta;
+if(calMonth<0){ calMonth=11; calYear--; }
+if(calMonth>11){ calMonth=0; calYear++; }
+renderCalendar();
+}
+function openCalModal(dateString){
+var entry = historyEntries.filter(function(h){ return h.date===dateString; })[0];
+if(!entry) return;
+document.getElementById('cal-modal-img').src = historyImg(entry);
+document.getElementById('cal-modal-name').textContent = entry.item_name || entry.item_key || '';
+var d = new Date(dateString+'T00:00:00');
+document.getElementById('cal-modal-date').textContent = d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
+var role = ROLES.filter(function(r){ return r.key===entry.role_key; })[0];
+document.getElementById('cal-modal-role').textContent = role ? role.name : '';
+document.getElementById('cal-detail-modal').classList.add('open');
+document.getElementById('cal-modal-overlay').classList.add('open');
+}
+function closeCalModal(){
+document.getElementById('cal-detail-modal').classList.remove('open');
+document.getElementById('cal-modal-overlay').classList.remove('open');
 }
 
 async function init(){
@@ -414,17 +609,17 @@ fetch(SUPABASE_URL + '/rest/v1/chiikawa_collection?select=item_key', { headers: 
 .then(function(rows){ ownedKeys = rows.map(function(r){ return r.item_key; }); })
 );
 fetches.push(
-fetch(SUPABASE_URL + '/rest/v1/chiikawa_history?select=date', { headers: sbHeaders })
+fetch(SUPABASE_URL + '/rest/v1/chiikawa_history?select=date,item_key,item_name,item_img,role_key&order=date.desc', { headers: sbHeaders })
 .then(function(r){ return r.ok ? r.json() : []; })
-.then(function(rows){ historyDates = rows.map(function(r){ return r.date; }); })
-.catch(function(){ historyDates = []; })
+.then(function(rows){ historyEntries = rows; historyDates = rows.map(function(r){ return r.date; }); })
+.catch(function(){ historyDates = []; historyEntries = []; })
 );
 await Promise.all(fetches);
 
 var parts = [];
 if(updated.chiikawa) parts.push('寶寶圖鑑更新：'+updated.chiikawa);
 if(updated.nagano) parts.push('自嘲熊圖鑑更新：'+updated.nagano);
-if(parts.length) document.getElementById('updated-line').textContent = parts.join('・');
+updatedLine = parts.join('・');
 
 ROLES.forEach(function(role){
 diaoByChar[role.name] = (catalogue[role.name]||[]).filter(function(it){ return it.type === '吊娃'; });
