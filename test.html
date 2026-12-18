@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f4a9b8">
 <meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑、JIWU自嘲熊圖鑑同 JIWU代購目錄，Chiikawa 角色顯示吊娃、地區、台、韓、港、中分類，大舅同可樂餅維持現狀">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap');
 :root{
 --accent:#d77485; --accent-light:#f5c0c8; --accent-soft:#fdf0f2;
 --cream:#fdf8f2; --warm:#f9f0e8; --text:#3d2f2f; --text-soft:#8a7070; --border:#ede0d8;
@@ -163,23 +163,32 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 /* 綠頭牌 */
 .pai-tray{background:linear-gradient(180deg,#8a3b2e,#6e2b20);border:3px solid #c99a3c;border-radius:14px;padding:14px 10px;box-shadow:inset 0 0 0 2px rgba(255,214,120,.35),0 6px 18px rgba(110,43,32,.3)}
 .pai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}
-.pai{aspect-ratio:1/2.9;perspective:600px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;animation:paiIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.pai{position:relative;aspect-ratio:1/2.9;perspective:600px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;animation:paiIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.pai.flipped{z-index:6}
 @keyframes paiIn{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
 .pai-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d;display:block}
-.pai.flipped .pai-inner{transform:rotateY(180deg)}
+.pai.flipped .pai-inner{transform:rotateY(180deg) scale(1.16)}
 .pai-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .pai-front{background:linear-gradient(90deg,#e8dcc0,#fff8e6 45%,#f3e7c8);border:1.5px solid #c9a44c;box-shadow:inset 0 0 0 2px rgba(201,164,76,.25),0 3px 8px rgba(0,0,0,.3)}
 .pai-head{width:100%;height:24%;min-height:44px;background:linear-gradient(180deg,#2e7d5b,#1f5c40);display:flex;align-items:center;justify-content:center;border-bottom:2px solid #c9a44c;flex-shrink:0}
 .pai-head img{width:38px;height:38px;object-fit:cover;border-radius:50%;filter:brightness(0) invert(1);opacity:.92}
 .pai-body{flex:1;width:100%}
-.pai-back{background:#fff8ee;border:1.5px solid #c9a44c;transform:rotateY(180deg);box-shadow:0 3px 8px rgba(0,0,0,.25);justify-content:center}
-.pai-back img{width:92%;height:92%;object-fit:contain}
+.pai-back{background:linear-gradient(90deg,#e8dcc0,#fff8e6 45%,#f3e7c8);border:1.5px solid #c9a44c;transform:rotateY(180deg);box-shadow:inset 0 0 0 2px rgba(201,164,76,.25),0 6px 16px rgba(0,0,0,.35);justify-content:flex-start}
+.pai-back-head{width:100%;height:24%;min-height:44px;background:linear-gradient(180deg,#2e7d5b,#1f5c40);display:flex;align-items:center;justify-content:center;border-bottom:2px solid #c9a44c;flex-shrink:0}
+.pai-back-head img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #c9a44c;padding:2px}
+.pai-name-wrap{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:7px 3px}
+.pai-name{writing-mode:vertical-rl;text-orientation:upright;font-family:'Ma Shan Zheng','Noto Serif TC',serif;color:#2b2118;line-height:1.18;letter-spacing:2px;max-height:100%;overflow:hidden;text-align:center}
 .pai.dim{opacity:.35;filter:grayscale(60%);transform:scale(.94);transition:all .5s}
 /* 扭蛋機 */
-.gacha{width:210px;margin:0 auto}
-.gacha-dome{position:relative;width:190px;height:170px;margin:0 auto;border-radius:95px 95px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(253,240,242,.55));border:3px solid var(--accent-light);overflow:hidden}
-.gacha-dome img{position:absolute;width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff;animation:gachaBounce .55s ease-in-out infinite alternate}
-@keyframes gachaBounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(6deg)}}
+.gacha{width:240px;max-width:100%;margin:0 auto}
+.gacha-dome{position:relative;width:220px;max-width:100%;height:205px;margin:0 auto;border-radius:110px 110px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(253,240,242,.45));border:3px solid var(--accent-light);overflow:hidden;box-shadow:inset 0 -14px 24px rgba(215,116,133,.12)}
+.gacha-dome::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%);pointer-events:none;z-index:20}
+.gcap{position:absolute;width:54px;height:54px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.92);border:2px solid rgba(255,255,255,.95);box-shadow:0 3px 7px rgba(120,70,80,.28),inset 0 -6px 10px rgba(0,0,0,.08);animation:gcapJiggle 1.6s ease-in-out infinite alternate}
+.gcap img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}
+.gcap-bot{position:absolute;left:0;bottom:0;width:100%;height:48%;opacity:.8;border-top:2px solid rgba(255,255,255,.85)}
+.gcap-gloss{position:absolute;left:9px;top:6px;width:16px;height:9px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-24deg);z-index:2}
+@keyframes gcapJiggle{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-2px)}}
+.gacha.shaking .gcap{animation-duration:.16s}
 .gacha.shaking .gacha-dome{animation:gachaShake .12s linear infinite}
 @keyframes gachaShake{0%{transform:translateX(-2px) rotate(-1deg)}50%{transform:translateX(2px) rotate(1deg)}100%{transform:translateX(-2px) rotate(-1deg)}}
 .gacha-body{background:linear-gradient(180deg,#f2a7b5,#e58a9c);border-radius:14px;padding:10px;margin-top:-6px;position:relative;box-shadow:var(--shadow)}
@@ -204,7 +213,7 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .jump-sym{position:absolute;font-size:16px;pointer-events:none;animation:symFloat 1.6s ease-in-out infinite alternate}
 @keyframes symFloat{from{transform:translateY(0);opacity:.55}to{transform:translateY(-14px);opacity:1}}
 @media (prefers-reduced-motion: reduce){
-.pai,.gacha-dome img,.jump-doll,.jump-sym{animation-duration:.01s;animation-iteration-count:1}
+.pai,.gcap,.jump-doll,.jump-sym{animation-duration:.01s;animation-iteration-count:1}
 }
 
 </style>
@@ -690,13 +699,17 @@ return document.getElementById('draw-stage');
 // 風格一：綠頭牌翻牌子（盲盒式，撳邊塊都係揭曉抽中嗰隻）
 function drawPai(box, pool, pick){
 var icons = sampleItems(ROLES, 8, null);
+var paiText = (pick.char + pick.name).replace(/\s+/g, '');
+var paiPerCol = paiText.length > 6 ? Math.ceil(paiText.length/2) : Math.max(paiText.length, 1);
+var paiFont = Math.max(11, Math.min(21, Math.floor(148/paiPerCol)));
 var stage = stageBox(box,
 '<div class="pai-tray"><div class="pai-grid">'
 + icons.map(function(r, idx){
 return '<button class="pai" data-pai="'+idx+'" style="animation-delay:'+(idx*0.09)+'s" aria-label="綠頭牌">'
 + '<span class="pai-inner" style="display:block">'
 + '<span class="pai-face pai-front"><span class="pai-head"><img src="'+esc(r.icon)+'" alt=""></span><span class="pai-body"></span></span>'
-+ '<span class="pai-face pai-back">'+imgTag(pick.img, pick.name)+'</span>'
++ '<span class="pai-face pai-back"><span class="pai-back-head">'+imgTag(pick.img, pick.name)+'</span>'
++ '<span class="pai-name-wrap"><span class="pai-name" style="font-size:'+paiFont+'px">'+esc(paiText)+'</span></span></span>'
 + '</span></button>';
 }).join('')
 + '</div></div>'
@@ -715,21 +728,25 @@ drawLater(function(){
 sparkleBurst(stage);
 if(cap) typeName(cap, '就係佢喇：' + pick.char + '・' + pick.name + ' 🎀');
 }, 450);
-drawLater(function(){ finishDraw(box, pick, pool.length); }, reducedMotion() ? 700 : 1900);
+drawLater(function(){ finishDraw(box, pick, pool.length); }, reducedMotion() ? 700 : 2600);
 });
 });
 }
 // 風格二：扭蛋機
 function drawGacha(box, pool, pick){
-var minis = sampleItems(pool, 8, null);
+var minis = sampleItems(pool, 10, null);
 var capColors = ['#f2a7b5','#7fc8a9','#f9be3c','#838BC2','#fbbaa0'];
 var capColor = capColors[Math.floor(Math.random()*capColors.length)];
 var stage = stageBox(box,
 '<div class="gacha" id="gacha-machine">'
 + '<div class="gacha-dome">'
 + minis.map(function(it, idx){
-var left = 8 + (idx % 4) * 24, top = idx < 4 ? 18 : 62;
-return imgTag(it.img, it.name, 'style="left:'+left+'%;top:'+top+'%;animation-delay:'+(idx*0.08)+'s"');
+var pile = [[6,4,14],[56,4,14],[106,4,14],[156,4,14],[31,44,13],[81,44,13],[131,44,13],[56,82,12],[106,82,12],[81,118,11]][idx];
+var role = ROLES.filter(function(r){ return r.name===it.char; })[0];
+var col = role ? role.color : capColors[idx % capColors.length];
+return '<span class="gcap" style="left:'+pile[0]+'px;bottom:'+pile[1]+'px;z-index:'+pile[2]+';animation-delay:'+(idx*0.13)+'s">'
++ imgTag(it.img, it.name)
++ '<span class="gcap-bot" style="background:'+col+'"></span><span class="gcap-gloss"></span></span>';
 }).join('')
 + '</div>'
 + '<div class="gacha-body"><div class="gacha-knob"></div>'
