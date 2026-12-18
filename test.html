@@ -7,12 +7,12 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#f4a9b8">
-<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑，只顯示吊娃">
+<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑同 JIWU自嘲熊圖鑑，只顯示吊娃">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
 :root{
 --accent:#d77485; --accent-light:#f5c0c8; --accent-soft:#fdf0f2;
---cream:#fdf8f2; --text:#3d2f2f; --text-soft:#8a7070; --border:#ede0d8;
+--cream:#fdf8f2; --warm:#f9f0e8; --text:#3d2f2f; --text-soft:#8a7070; --border:#ede0d8;
 --white:#fff; --shadow:0 4px 20px rgba(180,100,110,.10); --amber:#b97a1e; --amber-soft:#fdf3e0;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,13 +21,27 @@ body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-s
 .header-icon{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .header-title{font-weight:700;font-size:14px;color:var(--accent);letter-spacing:.5px}
 .test-badge{background:var(--amber-soft);color:var(--amber);border:1px solid #eed9ae;font-size:11px;font-weight:700;border-radius:12px;padding:2px 8px}
-.hero{background:linear-gradient(135deg,#fff5f7 0%,#fff9f0 100%);padding:20px 16px 16px;text-align:center;border-bottom:1.5px solid var(--border)}
+.hero{background:linear-gradient(135deg,#fff5f7 0%,#fff9f0 100%);padding:18px 16px 14px;text-align:center;border-bottom:1.5px solid var(--border)}
 .hero h1{font-size:19px;margin:0 0 6px}
 .hero p{font-size:12.5px;color:var(--text-soft);margin:0;line-height:1.6}
-.stats{display:flex;gap:10px;margin:16px}
-.stat{flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
-.stat.num{font-size:20px;font-weight:700;color:var(--accent)}
-.stat.lbl{font-size:11px;color:var(--text-soft);margin-top:2px;line-height:1.4}
+
+/* ===== 原版：上方一個大框三個數字 ===== */
+.stats-bar{display:flex;justify-content:space-around;margin:16px 16px 8px;background:var(--white);border-radius:16px;padding:18px 14px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.stat-item{text-align:center;flex:1}
+.stat-num{font-size:26px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--text-soft);margin-top:3px}
+.stats-note{margin:0 16px 16px;text-align:center;font-size:11px;color:var(--text-soft);line-height:1.6}
+
+/* ===== 原版：角色篩選（多選）小可愛圓形圖 ===== */
+.role-filter-section{margin:0 16px 16px;background:var(--white);border-radius:16px;padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.section-label{font-size:12px;color:var(--text-soft);margin-bottom:12px;letter-spacing:1px;font-weight:600}
+.role-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;justify-items:center}
+.role-chip{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;cursor:pointer;border:2.5px solid var(--border);background:var(--white);transition:all .2s;overflow:hidden;padding:0}
+.role-chip.active{border-color:var(--tab-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--tab-color) 25%,transparent)}
+.role-chip img{width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:.45;filter:grayscale(40%)}
+.role-chip.active img{opacity:1;filter:none}
+.role-count-line{margin-top:12px;text-align:center;font-size:11.5px;color:var(--text-soft);line-height:1.7}
+
 .card{margin:0 16px 16px;background:var(--white);border-radius:20px;border:1.5px solid var(--border);padding:18px 16px;box-shadow:var(--shadow)}
 .card h2{font-size:15px;margin:0 0 10px;color:var(--accent)}
 .card p{font-size:13px;line-height:1.7;margin:6px 0}
@@ -36,12 +50,8 @@ body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-s
 .btn-draw:disabled{opacity:.45}
 .draw-result{margin-top:14px;display:none}
 .draw-result img{width:140px;height:140px;object-fit:contain;border-radius:16px;background:var(--accent-soft)}
-.draw-result.dn{font-weight:700;margin-top:8px}
+.draw-result .dn{font-weight:700;margin-top:8px}
 .draw-note{font-size:11.5px;color:var(--text-soft);margin-top:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;-webkit-overflow-scrolling:touch}
-.tab{flex:0 0 auto;border:1.5px solid var(--accent-light);background:var(--white);color:var(--accent);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
-.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tab.cnt{font-size:11px;opacity:.85}
 .controls{display:flex;gap:8px;margin:0 16px 12px;flex-wrap:wrap;align-items:center}
 .chip{border:1.5px solid var(--border);background:var(--white);border-radius:16px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--text-soft);font-weight:600}
 .chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-light)}
@@ -50,21 +60,23 @@ body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-s
 @media(min-width:640px){.grid{grid-template-columns:repeat(5,1fr)}}
 .item{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:8px;text-align:center;position:relative;box-shadow:var(--shadow)}
 .item img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
-.item.nm{font-size:12px;font-weight:600;margin-top:6px;line-height:1.35;word-break:break-all}
-.item.jan{font-size:10px;color:var(--text-soft);margin-top:2px;word-break:break-all}
-.badge{position:absolute;top:6px;left:6px;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px}
+.item .nm{font-size:12px;font-weight:600;margin-top:6px;line-height:1.35;word-break:break-all}
+.item .jan{font-size:10px;color:var(--text-soft);margin-top:2px;word-break:break-all}
+.badge{position:absolute;top:6px;left:6px;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px;z-index:1}
 .badge.owned{background:var(--accent);color:#fff}
 .badge.fuzzy{background:var(--amber-soft);color:var(--amber);border:1px solid #eed9ae}
 .item.not-owned img{opacity:.55}
 .empty{text-align:center;color:var(--text-soft);font-size:13px;padding:28px 16px;line-height:1.8}
 .report-list{font-size:12.5px;line-height:1.9;word-break:break-all}
-.report-list.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:0 6px;font-size:11px;font-weight:700;margin-right:4px}
+.report-list .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:0 6px;font-size:11px;font-weight:700;margin-right:4px}
 details{margin-top:8px}
 summary{font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;padding:6px 0}
 .loading{text-align:center;padding:48px 16px;color:var(--text-soft);font-size:14px;line-height:2}
 .error-box{margin:16px;background:#fff3f3;border:1.5px solid #f3c2c2;border-radius:16px;padding:16px;font-size:13px;line-height:1.8;color:#8a3a3a}
 footer{margin:8px 16px 0;text-align:center;font-size:11.5px;color:var(--text-soft);line-height:1.9}
 footer a{color:var(--accent)}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:99999;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -76,7 +88,7 @@ footer a{color:var(--accent)}
 
 <div class="hero">
 <h1>吊娃圖鑑測試版 🎀</h1>
-<p>目錄直接讀 JIWU寶寶圖鑑資料，只顯示「吊娃」；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>
+<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，只顯示「吊娃」；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>
 <p id="updated-line" style="margin-top:6px"></p>
 </div>
 
@@ -85,43 +97,70 @@ footer a{color:var(--accent)}
 </div>
 
 <footer>
-資料來源：<a href="https://jiwusales.github.io/jiwusales_chiikawa/" target="_blank" rel="noopener">JIWU寶寶圖鑑</a>（目錄及圖片）<br>
+資料來源：<a href="https://jiwusales.github.io/jiwusales_chiikawa/" target="_blank" rel="noopener">JIWU寶寶圖鑑</a>、<a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank" rel="noopener">JIWU自嘲熊圖鑑</a>（目錄及圖片）<br>
 測試版只讀取資料，唔會寫入 Supabase；正式版頁面不受影響。
 </footer>
+<div class="toast" id="toast"></div>
 
 <script>
 // ===== CONFIG =====
-var JIWU_BASE = 'https://jiwusales.github.io/jiwusales_chiikawa/data/';
-var CHARACTERS = ['吉伊','小八','兔兔','小桃','師傅','栗子','獅薩','古本','其他角色'];
+// 角色清單、次序、圓形小可愛圖同圈色，全部跟返原版 index.html 嘅 ROLE_CONFIG
+var ROLES = [
+{key:'chii',     name:'吉伊',   color:'#d77485', icon:'https://i.postimg.cc/vZDs4YNZ/icon.png',                 src:'chiikawa', sheet:'吉伊'},
+{key:'hachi',    name:'小八',   color:'#6293b8', icon:'https://i.postimg.cc/sDTzfQKL/icon.png',                 src:'chiikawa', sheet:'小八'},
+{key:'usagi',    name:'兔兔',   color:'#f9be3c', icon:'https://i.postimg.cc/xdzVPsYr/icon.png',                 src:'chiikawa', sheet:'兔兔'},
+{key:'momo',     name:'小桃',   color:'#838BC2', icon:'https://i.postimg.cc/9MP36rrJ/icon.png',                 src:'chiikawa', sheet:'小桃'},
+{key:'furu',     name:'古本',   color:'#eb9e97', icon:'https://i.postimg.cc/nh5t7yyY/icon.png',                 src:'chiikawa', sheet:'古本'},
+{key:'master',   name:'師傅',   color:'#CCAFA5', icon:'https://i.postimg.cc/fTq4Q4Rn/icon.png',                 src:'chiikawa', sheet:'師傅'},
+{key:'kuri',     name:'栗子',   color:'#94C973', icon:'https://i.postimg.cc/FzGMK8bS/icon.png',                 src:'chiikawa', sheet:'栗子'},
+{key:'shisa',    name:'風獅',   color:'#FBAA60', icon:'https://i.postimg.cc/660Jz4sQ/icon.png',                 src:'chiikawa', sheet:'獅薩'},
+{key:'jokebear', name:'大舅',   color:'#eca4b1', icon:'https://i.postimg.cc/d3qMwwCv/fen-yeicon-zhong-zheng.png', src:'nagano',  sheet:'白熊'},
+{key:'korokke',  name:'可樂餅', color:'#FBAA60', icon:'https://i.postimg.cc/HkkZXMWS/icon.png',                 src:'nagano',  sheet:'可樂餅'},
+{key:'others',   name:'其他',   color:'#45818e', icon:'https://i.postimg.cc/63xJbd58/icon.png',                 src:'chiikawa', sheet:'其他角色'}
+];
+var BASES = {
+chiikawa:'https://jiwusales.github.io/jiwusales_chiikawa/data/',
+nagano:'https://jiwusales.github.io/jiwusales_nagano/data/'
+};
 var SUPABASE_URL = 'https://myrhatzdypiwwgmmfbuw.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_bnnah-2fsCaQnKZDoKNJQw_NuYQVvKi';
-// 你現有收藏 item_key 前綴（長先）同對應 jiwu 角色名
+// 你現有收藏 item_key 前綴（長先）；前綴本身就係上面嘅角色名
 var PREFIXES = ['可樂餅','吉伊','小八','兔兔','小桃','古本','師傅','栗子','風獅','大舅','其他'];
-var ROLE_MAP = {'風獅':'獅薩','大舅':'其他角色','可樂餅':'其他角色','其他':'其他角色'};
 
-var catalogue = {}; // char -> [items]（全部類型，畀對數報告用）
-var diaoByChar = {}; // char -> [吊娃 items]
-var ownedKeys = []; // Supabase item_key 清單
+var catalogue = {};  // 角色名 -> [全部類型 items]（畀對數報告用）
+var diaoByChar = {}; // 角色名 -> [吊娃 items]
+var ownedKeys = [];  // Supabase item_key 清單
+var historyDates = []; // Supabase 抽選紀錄日期（只讀，計連續天數）
 var matchExact = [], matchFuzzy = [], matchUnmatched = [];
 var ownedItemIds = {}; // item.id -> 'exact' | 'fuzzy'
-var activeChar = '吉伊';
+var selectedRoles = {}; // key -> true（多選，預設全選，同原版一樣）
+ROLES.forEach(function(r){ selectedRoles[r.key] = true; });
 var filterMode = 'all'; // all | owned | notowned
 var searchText = '';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function norm(s){return String(s||'').replace(/[\s　\-_·・、,，.。()（）\[\]\/／~～'"「」『』:：]/g,'').toLowerCase();}
+function showToast(msg){
+var t = document.getElementById('toast');
+t.textContent = msg; t.classList.add('show');
+setTimeout(function(){ t.classList.remove('show'); }, 2000);
+}
+function dateStr(d){
+var m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+return d.getFullYear() + '-' + m + '-' + day;
+}
 
-function parseJiwu(json, charName){
+function parseJiwu(json, role){
 var rows = (json.table && json.table.rows) || [];
 var items = [];
 rows.slice(1).forEach(function(r){
-var c = (r.c||[]).map(function(x){return x? x.v: null;});
+var c = (r.c||[]).map(function(x){return x ? x.v : null;});
 if(!c[1]) return;
 items.push({
-id: charName + '|' + (c[2]? String(c[2]): 'nojan') + '|' + c[1],
-char: charName, type: c[0]||'', name: String(c[1]).trim(),
-jan: c[2]? String(c[2]): '', img: c[3]||'', url: c[4]||'',
-size: c[5]||'', jpName: c[6]||''
+id: role.name + '|' + (c[2] ? String(c[2]) : 'nojan') + '|' + c[1],
+char: role.name, roleKey: role.key, type: c[0] || '', name: String(c[1]).trim(),
+jan: c[2] ? String(c[2]) : '', img: c[3] || '', url: c[4] || '',
+size: c[5] || '', jpName: c[6] || ''
 });
 });
 return items;
@@ -131,15 +170,14 @@ function matchOwned(){
 matchExact = []; matchFuzzy = []; matchUnmatched = []; ownedItemIds = {};
 ownedKeys.forEach(function(key){
 var prefix = null;
-for(var i=0;i<PREFIXES.length;i++){ if(key.indexOf(PREFIXES[i])===0){ prefix=PREFIXES[i]; break;}}
-if(!prefix){ matchUnmatched.push({key:key, reason:'認唔到角色前綴'}); return;}
+for(var i=0;i<PREFIXES.length;i++){ if(key.indexOf(PREFIXES[i])===0){ prefix = PREFIXES[i]; break; } }
+if(!prefix){ matchUnmatched.push({key:key, reason:'認唔到角色前綴'}); return; }
 var name = key.slice(prefix.length);
-var jc = ROLE_MAP[prefix] || prefix;
-var diao = diaoByChar[jc] || [];
-var exact = diao.filter(function(it){ return it.name === name;});
+var diao = diaoByChar[prefix] || [];
+var exact = diao.filter(function(it){ return it.name === name; });
 if(exact.length){
-exact.forEach(function(it){ ownedItemIds[it.id]='exact';});
-matchExact.push({key:key, char:jc, name:name});
+exact.forEach(function(it){ ownedItemIds[it.id] = 'exact'; });
+matchExact.push({key:key, char:prefix, name:name});
 return;
 }
 var nn = norm(name);
@@ -148,17 +186,17 @@ var rn = norm(it.name);
 return rn && nn && (rn===nn || rn.indexOf(nn)>=0 || nn.indexOf(rn)>=0);
 });
 if(cands.length){
-cands.forEach(function(it){ if(!ownedItemIds[it.id]) ownedItemIds[it.id]='fuzzy';});
-matchFuzzy.push({key:key, char:jc, name:name, candidates:cands.map(function(it){return it.name;})});
+cands.forEach(function(it){ if(!ownedItemIds[it.id]) ownedItemIds[it.id] = 'fuzzy'; });
+matchFuzzy.push({key:key, char:prefix, name:name, candidates:cands.map(function(it){ return it.name; })});
 return;
 }
-var other = (catalogue[jc]||[]).filter(function(it){ return it.name === name;});
+var other = (catalogue[prefix]||[]).filter(function(it){ return it.name === name; });
 if(other.length){
 matchUnmatched.push({key:key, reason:'jiwu 有呢件，但分類係「'+other[0].type+'」，唔係吊娃'});
 return;
 }
-var elsewhere = CHARACTERS.filter(function(ch){
-return (diaoByChar[ch]||[]).some(function(it){ return it.name === name;});
+var elsewhere = ROLES.map(function(r){ return r.name; }).filter(function(ch){
+return (diaoByChar[ch]||[]).some(function(it){ return it.name === name; });
 });
 if(elsewhere.length){
 matchUnmatched.push({key:key, reason:'吊娃喺「'+elsewhere.join('、')+'」分頁'});
@@ -169,17 +207,32 @@ matchUnmatched.push({key:key, reason:'jiwu 目錄搵唔到'});
 }
 
 function totalDiaoRows(){
-return CHARACTERS.reduce(function(s,ch){ return s + (diaoByChar[ch]||[]).length;},0);
+return ROLES.reduce(function(s,r){ return s + (diaoByChar[r.name]||[]).length; }, 0);
 }
 function uniqueJanCount(){
 var set = {};
-CHARACTERS.forEach(function(ch){
-(diaoByChar[ch]||[]).forEach(function(it){ if(it.jan) set[it.jan]=1;});
+ROLES.forEach(function(r){
+(diaoByChar[r.name]||[]).forEach(function(it){ if(it.jan) set[it.jan] = 1; });
 });
 return Object.keys(set).length;
 }
-function ownedCountForChar(ch){
-return (diaoByChar[ch]||[]).filter(function(it){ return ownedItemIds[it.id];}).length;
+function ownedCountForRole(role){
+return (diaoByChar[role.name]||[]).filter(function(it){ return ownedItemIds[it.id]; }).length;
+}
+// 連續天數：跟原版 updateStats 嘅計法
+function calcStreak(){
+var today = dateStr(new Date());
+var have = {};
+historyDates.forEach(function(d){ have[d] = 1; });
+var streak = 0;
+var d = new Date(); d.setHours(0,0,0,0);
+for(var i=0;i<365;i++){
+var s = dateStr(d);
+if(have[s]){ streak++; d.setDate(d.getDate()-1); }
+else if(s === today){ d.setDate(d.getDate()-1); }
+else break;
+}
+return streak;
 }
 
 function render(){
@@ -187,42 +240,51 @@ var app = document.getElementById('app');
 var matchedOwned = matchExact.length + matchFuzzy.length;
 var html = '';
 
-html += '<div class="stats">'
-+ '<div class="stat"><div class="num">'+totalDiaoRows()+'</div><div class="lbl">吊娃總數<br>（'+uniqueJanCount()+' 個 JAN）</div></div>'
-+ '<div class="stat"><div class="num">'+matchedOwned+'<span style="font-size:13px"> / '+ownedKeys.length+'</span></div><div class="lbl">收藏對到<br>（準確 '+matchExact.length+'・疑似 '+matchFuzzy.length+'）</div></div>'
-+ '<div class="stat"><div class="num">'+matchUnmatched.length+'</div><div class="lbl">收藏對唔到<br>（睇下方報告）</div></div>'
+// 上方一個大框：已擁有 / 圖鑑總數 / 連續天數（原版設計）
+html += '<div class="stats-bar">'
++ '<div class="stat-item"><div class="stat-num">'+matchedOwned+'</div><div class="stat-label">已擁有</div></div>'
++ '<div class="stat-item"><div class="stat-num">'+totalDiaoRows()+'</div><div class="stat-label">圖鑑總數</div></div>'
++ '<div class="stat-item"><div class="stat-num">'+calcStreak()+'</div><div class="stat-label">連續天數</div></div>'
++ '</div>'
++ '<div class="stats-note">測試版「已擁有」只計對到目錄嘅收藏（準確 '+matchExact.length+' ＋ 疑似 '+matchFuzzy.length+'，你收藏總數 '+ownedKeys.length+' 件）；<br>「圖鑑總數」係吊娃行數（'+uniqueJanCount()+' 個 JAN，套裝會喺多個角色重覆出現）。</div>';
+
+// 角色篩選（多選）：小可愛圓形圖（原版設計）
+html += '<div class="role-filter-section">'
++ '<div class="section-label">✦ 角色篩選（多選）</div>'
++ '<div class="role-chips" id="role-chips">'
++ ROLES.map(function(r){
+return '<button class="role-chip'+(selectedRoles[r.key] ? ' active' : '')+'" data-role="'+r.key+'" title="'+esc(r.name)+'" aria-label="'+esc(r.name)+'" style="--tab-color:'+r.color+'">'
++ '<img src="'+esc(r.icon)+'" alt="'+esc(r.name)+'"></button>';
+}).join('')
++ '</div>'
++ '<div class="role-count-line" id="role-count-line"></div>'
 + '</div>';
 
 // 每日抽選（測試）
 html += '<div class="card draw-card"><h2>今日掛邊隻？🎲</h2>'
 + '<button class="btn-draw" id="btn-draw">抽一隻已擁有吊娃</button>'
 + '<div class="draw-result" id="draw-result"></div>'
-+ '<div class="draw-note">測試版抽選唔會儲存去 Supabase，唔影響正式版紀錄。</div></div>';
-
-// 角色 tabs
-html += '<div class="tabs" id="tabs">';
-CHARACTERS.forEach(function(ch){
-var n = (diaoByChar[ch]||[]).length;
-html += '<button class="tab'+(ch===activeChar?' active':'')+'" data-char="'+esc(ch)+'">'
-+ esc(ch)+' <span class="cnt">'+ownedCountForChar(ch)+'/'+n+'</span></button>';
-});
-html += '</div>';
++ '<div class="draw-note">喺上面揀咗嘅角色入面抽；測試版抽選唔會儲存去 Supabase，唔影響正式版紀錄。</div></div>';
 
 html += '<div class="controls">'
-+ '<button class="chip'+(filterMode==='all'?' active':'')+'" data-filter="all">全部</button>'
-+ '<button class="chip'+(filterMode==='owned'?' active':'')+'" data-filter="owned">只睇已擁有</button>'
-+ '<button class="chip'+(filterMode==='notowned'?' active':'')+'" data-filter="notowned">只睇未擁有</button>'
++ '<button class="chip'+(filterMode==='all' ? ' active' : '')+'" data-filter="all">全部</button>'
++ '<button class="chip'+(filterMode==='owned' ? ' active' : '')+'" data-filter="owned">只睇已擁有</button>'
++ '<button class="chip'+(filterMode==='notowned' ? ' active' : '')+'" data-filter="notowned">只睇未擁有</button>'
 + '<input class="search" id="search" type="search" placeholder="搜尋名稱…" value="'+esc(searchText)+'">'
 + '</div>';
 
 html += '<div id="grid-wrap"></div>';
 
 // 對數報告
-var otherType = matchUnmatched.filter(function(u){ return u.reason.indexOf('分類係')>=0;});
-var notFound = matchUnmatched.filter(function(u){ return u.reason.indexOf('分類係')<0;});
+var otherType = matchUnmatched.filter(function(u){ return u.reason.indexOf('分類係')>=0; });
+var notFound = matchUnmatched.filter(function(u){ return u.reason.indexOf('分類係')<0; });
+var bearOwned = ownedKeys.filter(function(k){ return k.indexOf('大舅')===0; }).length;
+var bearExact = matchExact.filter(function(m){ return m.char==='大舅'; }).length;
 html += '<div class="card" style="margin-top:16px"><h2>對數報告 📋</h2>'
 + '<p>你收藏共 <b>'+ownedKeys.length+'</b> 件：準確對到 <b>'+matchExact.length+'</b> 件、疑似對到 <b>'+matchFuzzy.length+'</b> 件、對唔到 <b>'+matchUnmatched.length+'</b> 件。</p>'
-+ '<p>對唔到入面，<b>'+otherType.length+'</b> 件其實 jiwu 有，只係分類唔係「吊娃」（多數係港／台／韓／中／地區限定，或者其他角色）；其餘 <b>'+notFound.length+'</b> 件 jiwu 目錄冇（例如大舅系列）。即係如果淨係用吊娃目錄，呢啲收藏會冇咗顯示，要決定係咪連地區限定類一齊包，或者保留自己清單補返。</p>';
++ '<p>大舅（自嘲熊）已經加返，用 JIWU自嘲熊圖鑑「白熊」吊娃目錄：你 '+bearOwned+' 件大舅收藏入面準確對到 <b>'+bearExact+'</b> 件'
++ (bearOwned-bearExact>0 ? '，剩低 '+(bearOwned-bearExact)+' 件喺下面對唔到名單入面' : '')+'。可樂餅都用返自嘲熊圖鑑嗰邊嘅吊娃目錄。</p>'
++ '<p>對唔到入面，<b>'+otherType.length+'</b> 件其實 jiwu 有，只係分類唔係「吊娃」（多數係港／台／韓／中／地區限定）；其餘 <b>'+notFound.length+'</b> 件兩個目錄都搵唔到。地區限定類同吊娃喺同一個資料檔入面，之後想包埋只係改篩選條件，隨時加得。</p>';
 
 if(matchFuzzy.length){
 html += '<details><summary>疑似對到（'+matchFuzzy.length+' 件，請你眼睇確認）</summary><div class="report-list">'
@@ -233,12 +295,12 @@ return '<div><span class="tag">'+esc(f.char)+'</span>'+esc(f.name)+' → 可能�
 }
 if(otherType.length){
 html += '<details><summary>jiwu 有但唔係吊娃分類（'+otherType.length+' 件）</summary><div class="report-list">'
-+ otherType.map(function(u){ return '<div>'+esc(u.key)+'（'+esc(u.reason)+'）</div>';}).join('')
++ otherType.map(function(u){ return '<div>'+esc(u.key)+'（'+esc(u.reason)+'）</div>'; }).join('')
 + '</div></details>';
 }
 if(notFound.length){
 html += '<details><summary>jiwu 目錄搵唔到（'+notFound.length+' 件）</summary><div class="report-list">'
-+ notFound.map(function(u){ return '<div>'+esc(u.key)+'（'+esc(u.reason)+'）</div>';}).join('')
++ notFound.map(function(u){ return '<div>'+esc(u.key)+'（'+esc(u.reason)+'）</div>'; }).join('')
 + '</div></details>';
 }
 html += '</div>';
@@ -248,94 +310,124 @@ renderGrid();
 bindEvents();
 }
 
+function selectedRoleList(){
+return ROLES.filter(function(r){ return selectedRoles[r.key]; });
+}
+
 function renderGrid(){
 var wrap = document.getElementById('grid-wrap');
 if(!wrap) return;
-var items = (diaoByChar[activeChar]||[]).slice();
-if(filterMode==='owned') items = items.filter(function(it){ return ownedItemIds[it.id];});
-if(filterMode==='notowned') items = items.filter(function(it){ return!ownedItemIds[it.id];});
+// 角色數量小字（圖下面唔加字，數量放一行細字）
+var line = document.getElementById('role-count-line');
+if(line){
+line.innerHTML = selectedRoleList().map(function(r){
+return esc(r.name)+' '+ownedCountForRole(r)+'/'+(diaoByChar[r.name]||[]).length;
+}).join('・');
+}
+var items = [];
+selectedRoleList().forEach(function(r){
+items = items.concat(diaoByChar[r.name]||[]);
+});
+if(filterMode==='owned') items = items.filter(function(it){ return ownedItemIds[it.id]; });
+if(filterMode==='notowned') items = items.filter(function(it){ return !ownedItemIds[it.id]; });
 if(searchText){
 var q = norm(searchText);
-items = items.filter(function(it){ return norm(it.name).indexOf(q)>=0 || (it.jan && it.jan.indexOf(searchText)>=0);});
+items = items.filter(function(it){ return norm(it.name).indexOf(q)>=0 || (it.jan && it.jan.indexOf(searchText)>=0); });
 }
 if(!items.length){
-var msg = (diaoByChar[activeChar]||[]).length===0
-? '「'+esc(activeChar)+'」喺 jiwu 冇「吊娃」分類嘅商品<br>（嗰邊用角色名做分類，例如流星、甲蟲、鎧甲人）'
-: '冇符合嘅吊娃';
-wrap.innerHTML = '<div class="empty">'+msg+'</div>';
+wrap.innerHTML = '<div class="empty">冇符合嘅吊娃<br>（「其他」喺 jiwu 冇「吊娃」分類，嗰邊用流星、甲蟲、鎧甲人等角色名做分類）</div>';
 return;
 }
 wrap.innerHTML = '<div class="grid">' + items.map(function(it){
 var st = ownedItemIds[it.id];
-var badge = st==='exact'? '<span class="badge owned">已擁有</span>'
-: st==='fuzzy'? '<span class="badge fuzzy">疑似已擁有</span>': '';
-return '<div class="item'+(st?'':' not-owned')+'">'+badge
+var badge = st==='exact' ? '<span class="badge owned">已擁有</span>'
+: st==='fuzzy' ? '<span class="badge fuzzy">疑似已擁有</span>' : '';
+return '<div class="item'+(st ? '' : ' not-owned')+'">'+badge
 + '<img loading="lazy" src="'+esc(it.img)+'" alt="'+esc(it.name)+'" onerror="this.style.opacity=0.15">'
-+ '<div class="nm">'+esc(it.name)+'</div>'
-+ '<div class="jan">'+(it.jan? esc(it.jan): '冇 JAN 編號')+'</div>'
++ '<div class="nm">'+esc(it.char)+'・'+esc(it.name)+'</div>'
++ '<div class="jan">'+(it.jan ? esc(it.jan) : '冇 JAN 編號')+'</div>'
 + '</div>';
 }).join('') + '</div>';
 }
 
 function bindEvents(){
-document.querySelectorAll('#tabs.tab').forEach(function(btn){
-btn.addEventListener('click', function(){
-activeChar = btn.getAttribute('data-char');
-document.querySelectorAll('#tabs.tab').forEach(function(b){ b.classList.toggle('active', b===btn);});
+document.querySelectorAll('.role-chip').forEach(function(chip){
+chip.addEventListener('click', function(){
+var key = chip.getAttribute('data-role');
+if(selectedRoles[key]){
+if(selectedRoleList().length <= 1){ showToast('至少要選一個角色喔！'); return; }
+delete selectedRoles[key];
+chip.classList.remove('active');
+}else{
+selectedRoles[key] = true;
+chip.classList.add('active');
+}
 renderGrid();
 });
 });
 document.querySelectorAll('.chip[data-filter]').forEach(function(btn){
 btn.addEventListener('click', function(){
 filterMode = btn.getAttribute('data-filter');
-document.querySelectorAll('.chip[data-filter]').forEach(function(b){ b.classList.toggle('active', b===btn);});
+document.querySelectorAll('.chip[data-filter]').forEach(function(b){ b.classList.toggle('active', b===btn); });
 renderGrid();
 });
 });
 var search = document.getElementById('search');
-if(search) search.addEventListener('input', function(){ searchText = search.value.trim(); renderGrid();});
+if(search) search.addEventListener('input', function(){ searchText = search.value.trim(); renderGrid(); });
 
 var drawBtn = document.getElementById('btn-draw');
 if(drawBtn) drawBtn.addEventListener('click', function(){
 var pool = [];
-CHARACTERS.forEach(function(ch){
-(diaoByChar[ch]||[]).forEach(function(it){ if(ownedItemIds[it.id]==='exact') pool.push(it);});
+selectedRoleList().forEach(function(r){
+(diaoByChar[r.name]||[]).forEach(function(it){ if(ownedItemIds[it.id]==='exact') pool.push(it); });
 });
 var box = document.getElementById('draw-result');
-if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">未有對到嘅已擁有吊娃</div>'; return;}
+if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有吊娃</div>'; return; }
 var pick = pool[Math.floor(Math.random()*pool.length)];
 box.style.display='block';
 box.innerHTML = '<img src="'+esc(pick.img)+'" alt="'+esc(pick.name)+'">'
 + '<div class="dn">'+esc(pick.char)+'・'+esc(pick.name)+'</div>'
 + '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有吊娃入面抽（測試，唔儲存）</div>';
-try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()}));}catch(e){}
+try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()})); }catch(e){}
 });
 }
 
 async function init(){
 try{
-var fetches = CHARACTERS.map(function(ch){
-return fetch(JIWU_BASE + encodeURIComponent(ch) + '.json')
-.then(function(r){ if(!r.ok) throw new Error(ch+' 目錄讀取失敗（'+r.status+'）'); return r.json();})
-.then(function(json){ catalogue[ch] = parseJiwu(json, ch);});
+var fetches = ROLES.map(function(role){
+return fetch(BASES[role.src] + encodeURIComponent(role.sheet) + '.json')
+.then(function(r){ if(!r.ok) throw new Error(role.name+' 目錄讀取失敗（'+r.status+'）'); return r.json(); })
+.then(function(json){ catalogue[role.name] = parseJiwu(json, role); });
 });
+var updated = {};
+['chiikawa','nagano'].forEach(function(src){
 fetches.push(
-fetch(JIWU_BASE + 'updated.json').then(function(r){ return r.ok? r.json(): null;})
-.then(function(u){
-if(u && u.updated) document.getElementById('updated-line').textContent = 'jiwu 目錄更新時間：' + u.updated;
-}).catch(function(){})
+fetch(BASES[src] + 'updated.json').then(function(r){ return r.ok ? r.json() : null; })
+.then(function(u){ if(u && u.updated) updated[src] = u.updated; }).catch(function(){})
 );
-// 只讀你現有收藏（SELECT，唔寫入）
+});
+// 只讀你現有收藏同抽選紀錄（SELECT，唔寫入）
+var sbHeaders = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY };
 fetches.push(
-fetch(SUPABASE_URL + '/rest/v1/chiikawa_collection?select=item_key', {
-headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY}
-}).then(function(r){ if(!r.ok) throw new Error('收藏紀錄讀取失敗（'+r.status+'）'); return r.json();})
-.then(function(rows){ ownedKeys = rows.map(function(r){ return r.item_key;});})
+fetch(SUPABASE_URL + '/rest/v1/chiikawa_collection?select=item_key', { headers: sbHeaders })
+.then(function(r){ if(!r.ok) throw new Error('收藏紀錄讀取失敗（'+r.status+'）'); return r.json(); })
+.then(function(rows){ ownedKeys = rows.map(function(r){ return r.item_key; }); })
+);
+fetches.push(
+fetch(SUPABASE_URL + '/rest/v1/chiikawa_history?select=date', { headers: sbHeaders })
+.then(function(r){ return r.ok ? r.json() : []; })
+.then(function(rows){ historyDates = rows.map(function(r){ return r.date; }); })
+.catch(function(){ historyDates = []; })
 );
 await Promise.all(fetches);
 
-CHARACTERS.forEach(function(ch){
-diaoByChar[ch] = (catalogue[ch]||[]).filter(function(it){ return it.type === '吊娃';});
+var parts = [];
+if(updated.chiikawa) parts.push('寶寶圖鑑更新：'+updated.chiikawa);
+if(updated.nagano) parts.push('自嘲熊圖鑑更新：'+updated.nagano);
+if(parts.length) document.getElementById('updated-line').textContent = parts.join('・');
+
+ROLES.forEach(function(role){
+diaoByChar[role.name] = (catalogue[role.name]||[]).filter(function(it){ return it.type === '吊娃'; });
 });
 matchOwned();
 render();
