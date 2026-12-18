@@ -149,6 +149,66 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .cal-modal-info h3{font-size:16px;font-weight:700;margin:0 0 4px}
 .cal-modal-info p{font-size:13px;color:var(--text-soft);margin:0 0 2px}
 .cal-modal-info .cal-modal-role{color:var(--accent);font-weight:600}
+/* ===== 抽選風格 menu + 儀式動畫（測試）===== */
+.draw-style-label{font-size:12px;color:var(--text-soft);font-weight:700;letter-spacing:1px;margin:2px 0 8px}
+.draw-style-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.draw-style-chip{border:1.5px solid var(--border);background:var(--warm);border-radius:16px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--text-soft);font-weight:700;transition:all .2s}
+.draw-style-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.draw-stage{position:relative;margin-top:14px;min-height:120px}
+.draw-caption{font-size:13px;font-weight:700;color:var(--accent);margin-top:10px;min-height:20px}
+.draw-final-img{width:150px;height:150px;object-fit:contain;border-radius:18px;background:var(--accent-soft);animation:drawPop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes drawPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.sparkle{position:absolute;pointer-events:none;font-size:18px;animation:sparkleFly .9s ease-out forwards;z-index:5}
+@keyframes sparkleFly{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(120deg);opacity:0}}
+/* 綠頭牌 */
+.pai-tray{background:linear-gradient(180deg,#7a4a2b,#96603a);border-radius:18px;padding:16px 12px 12px;box-shadow:inset 0 2px 0 rgba(255,220,160,.5),0 6px 18px rgba(122,74,43,.25)}
+.pai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
+.pai{aspect-ratio:3/4.4;perspective:600px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;animation:paiIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes paiIn{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.pai-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d}
+.pai.flipped .pai-inner{transform:rotateY(180deg)}
+.pai-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pai-front{background:linear-gradient(160deg,#3f9e6e,#2c7a52 60%,#256b47);border:2px solid #d9b45c;box-shadow:inset 0 0 0 3px rgba(217,180,92,.35),0 4px 10px rgba(0,0,0,.25);color:#ffe9b0}
+.pai-front img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d9b45c;background:#fff}
+.pai-front .pai-q{font-size:20px;font-weight:700}
+.pai-front .pai-word{writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;font-weight:700}
+.pai-back{background:#fff8ee;border:2px solid #d9b45c;transform:rotateY(180deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pai-back img{width:82%;height:82%;object-fit:contain}
+.pai.dim{opacity:.35;filter:grayscale(60%);transform:scale(.94);transition:all .5s}
+.pai:not(.dim):hover .pai-inner{transform:translateY(-4px)}
+.pai.flipped:hover .pai-inner{transform:rotateY(180deg)}
+/* 扭蛋機 */
+.gacha{width:210px;margin:0 auto}
+.gacha-dome{position:relative;width:190px;height:170px;margin:0 auto;border-radius:95px 95px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(253,240,242,.55));border:3px solid var(--accent-light);overflow:hidden}
+.gacha-dome img{position:absolute;width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff;animation:gachaBounce .55s ease-in-out infinite alternate}
+@keyframes gachaBounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(6deg)}}
+.gacha.shaking .gacha-dome{animation:gachaShake .12s linear infinite}
+@keyframes gachaShake{0%{transform:translateX(-2px) rotate(-1deg)}50%{transform:translateX(2px) rotate(1deg)}100%{transform:translateX(-2px) rotate(-1deg)}}
+.gacha-body{background:linear-gradient(180deg,#f2a7b5,#e58a9c);border-radius:14px;padding:10px;margin-top:-6px;position:relative;box-shadow:var(--shadow)}
+.gacha-knob{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--accent);margin:0 auto;position:relative;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
+.gacha-knob::after{content:'';position:absolute;left:50%;top:4px;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:var(--accent)}
+.gacha.twisting .gacha-knob{transform:rotate(270deg)}
+.gacha-slot{width:86px;height:52px;margin:10px auto 0;background:rgba(0,0,0,.16);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.capsule{width:46px;height:46px;border-radius:50%;cursor:pointer;position:relative;animation:capsuleDrop .6s cubic-bezier(.2,1.6,.4,1);border:none;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+@keyframes capsuleDrop{0%{transform:translateY(-44px) scale(.6);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.capsule .cap-top,.capsule .cap-bot{position:absolute;left:0;width:100%;height:50%;transition:transform .5s,opacity .5s}
+.capsule .cap-top{top:0;border-radius:46px 46px 0 0}
+.capsule .cap-bot{bottom:0;border-radius:0 0 46px 46px;background:rgba(255,255,255,.92)}
+.capsule.open .cap-top{transform:translateY(-20px) rotate(-24deg);opacity:0}
+.capsule.open .cap-bot{transform:translateY(16px) rotate(18deg);opacity:0}
+.gacha-reveal img{width:130px;height:130px;object-fit:contain;border-radius:16px;background:var(--accent-soft);animation:drawPop .55s cubic-bezier(.2,1.6,.4,1)}
+/* 娃娃跳跳 */
+.jump-stage{position:relative;height:270px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#fff5f7,#fdf8f2);border:1.5px dashed var(--accent-light)}
+.jump-doll{position:absolute;width:62px;height:62px;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(180,100,110,.18);animation:jumpBounce .5s ease-in-out infinite alternate;transition:opacity .45s,left .7s cubic-bezier(.3,1.3,.4,1),top .7s cubic-bezier(.3,1.3,.4,1),width .7s,height .7s}
+@keyframes jumpBounce{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-18px) rotate(5deg)}}
+.jump-doll.gone{opacity:0}
+.jump-doll.winner{animation:drawPop .6s cubic-bezier(.2,1.6,.4,1);z-index:3}
+.jump-sym{position:absolute;font-size:16px;pointer-events:none;animation:symFloat 1.6s ease-in-out infinite alternate}
+@keyframes symFloat{from{transform:translateY(0);opacity:.55}to{transform:translateY(-14px);opacity:1}}
+@media (prefers-reduced-motion: reduce){
+.pai,.gacha-dome img,.jump-doll,.jump-sym{animation-duration:.01s;animation-iteration-count:1}
+}
+
 </style>
 </head>
 <body>
@@ -249,6 +309,17 @@ var SUBCATS = ['全部','吊娃','地區','台','韓','港','中'];
 var REGIONAL_TYPES = {'吊娃':1,'地區':1,'台':1,'韓':1,'港':1,'中':1};
 var subCat = '全部';
 var searchText = '';
+// 抽選風格（測試）：綠頭牌翻牌子（預設）/ 扭蛋機 / 娃娃跳跳 / 簡單直出；記住上次揀邊種
+var DRAW_STYLES = [
+{key:'pai', label:'🟩 綠頭牌翻牌子'},
+{key:'gacha', label:'🔮 扭蛋機'},
+{key:'jump', label:'🐰 娃娃跳跳'},
+{key:'instant', label:'⚡ 簡單直出'}
+];
+var drawStyle = 'pai';
+try{ var savedStyle = localStorage.getItem('chiikawa_test_draw_style'); if(DRAW_STYLES.some(function(st){ return st.key===savedStyle; })) drawStyle = savedStyle; }catch(e){}
+var drawBusy = false;
+var drawTimers = [];
 
 function applyCharColor(){
 var role = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
@@ -409,6 +480,12 @@ return '<button class="role-chip'+(selectedRoles[r.key] ? ' active' : '')+'" dat
 
 // 每日抽選（測試）
 html += '<div class="card draw-card"><h2>今日掛邊隻？🎲</h2>'
++ '<div class="draw-style-label">今日點抽？</div>'
++ '<div class="draw-style-row" id="draw-style-row">'
++ DRAW_STYLES.map(function(st){
+return '<button class="draw-style-chip'+(drawStyle===st.key ? ' active' : '')+'" data-draw-style="'+st.key+'">'+st.label+'</button>';
+}).join('')
++ '</div>'
 + '<button class="btn-draw" id="btn-draw">抽一隻已擁有公仔</button>'
 + '<div class="draw-result" id="draw-result"></div>'
 + '<div class="draw-note">喺上面揀咗嘅角色入面抽；測試版抽選唔會儲存去 Supabase，唔影響正式版紀錄。</div></div>';
@@ -551,6 +628,217 @@ return '<div class="item'+(st ? '' : ' not-owned')+'">'+badge
 }).join('') + '</div>';
 }
 
+
+// ===== 抽選儀式動畫（測試）=====
+function drawLater(fn, ms){ var id = setTimeout(fn, ms); drawTimers.push(id); return id; }
+function clearDrawTimers(){ drawTimers.forEach(clearTimeout); drawTimers = []; }
+function buzz(pattern){ try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){} }
+function reducedMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function sampleItems(pool, n, mustInclude){
+var arr = pool.slice();
+for(var i=arr.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+var out = arr.slice(0, n);
+if(mustInclude && out.indexOf(mustInclude)<0){ if(out.length) out[out.length-1] = mustInclude; else out.push(mustInclude); }
+return out;
+}
+function sparkleBurst(container){
+if(!container) return;
+var symbols = ['✦','★','♥','✧','🌸'];
+for(var i=0;i<16;i++){
+var sp = document.createElement('span');
+sp.className = 'sparkle';
+sp.textContent = symbols[i % symbols.length];
+sp.style.left = (42 + Math.random()*16) + '%';
+sp.style.top = (30 + Math.random()*25) + '%';
+sp.style.color = ['#d77485','#f0b429','#7fc8a9','#f2a7b5'][i % 4];
+sp.style.setProperty('--dx', (Math.random()*220-110) + 'px');
+sp.style.setProperty('--dy', (Math.random()*180-120) + 'px');
+container.appendChild(sp);
+(function(el){ setTimeout(function(){ el.remove(); }, 1000); })(sp);
+}
+}
+function typeName(el, text){
+if(!el) return;
+if(reducedMotion()){ el.textContent = text; return; }
+el.textContent = '';
+var i = 0;
+var iv = setInterval(function(){
+i++;
+el.textContent = text.slice(0, i);
+if(i >= text.length) clearInterval(iv);
+}, 70);
+drawTimers.push(iv);
+}
+function finishDraw(box, pick, poolLen){
+clearDrawTimers();
+drawBusy = false;
+var btn = document.getElementById('btn-draw');
+if(btn){ btn.disabled = false; btn.textContent = '再抽一隻'; }
+box.style.display = 'block';
+box.innerHTML = '<div style="position:relative">'
++ imgTag(pick.img, pick.name, 'class="draw-final-img"')
++ '<div class="dn" id="draw-final-name"></div>'
++ '<div class="draw-note">喺 '+poolLen+' 件準確對到嘅已擁有公仔入面抽（測試，唔儲存）</div></div>';
+sparkleBurst(box.firstChild);
+typeName(document.getElementById('draw-final-name'), pick.char + '・' + pick.name);
+buzz([30,40,60]);
+try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,style:drawStyle,at:new Date().toISOString()})); }catch(e){}
+}
+function stageBox(box, inner){
+box.style.display = 'block';
+box.innerHTML = '<div class="draw-stage" id="draw-stage">' + inner + '</div>';
+return document.getElementById('draw-stage');
+}
+// 風格一：綠頭牌翻牌子（盲盒式，撳邊塊都係揭曉抽中嗰隻）
+function drawPai(box, pool, pick){
+var roles = selectedRoleList();
+var icons = [];
+for(var i=0;i<6;i++) icons.push(roles[Math.floor(Math.random()*roles.length)]);
+var stage = stageBox(box,
+'<div class="pai-tray"><div class="pai-grid">'
++ icons.map(function(r, idx){
+return '<button class="pai" data-pai="'+idx+'" style="animation-delay:'+(idx*0.09)+'s" aria-label="綠頭牌">'
++ '<span class="pai-inner" style="display:block">'
++ '<span class="pai-face pai-front"><img src="'+esc(r.icon)+'" alt=""><span class="pai-q">？</span><span class="pai-word">綠頭牌</span></span>'
++ '<span class="pai-face pai-back">'+imgTag(pick.img, pick.name)+'</span>'
++ '</span></button>';
+}).join('')
++ '</div></div>'
++ '<div class="draw-caption">皇上，揀一塊牌啦 👑</div>');
+buzz(20);
+stage.querySelectorAll('.pai').forEach(function(pai){
+pai.addEventListener('click', function(){
+if(pai.classList.contains('flipped') || pai.classList.contains('dim')) return;
+stage.querySelectorAll('.pai').forEach(function(other){
+if(other !== pai) other.classList.add('dim');
+});
+pai.classList.add('flipped');
+buzz([40,30,80]);
+var cap = stage.querySelector('.draw-caption');
+drawLater(function(){
+sparkleBurst(stage);
+if(cap) typeName(cap, '就係佢喇：' + pick.char + '・' + pick.name + ' 🎀');
+}, 450);
+drawLater(function(){ finishDraw(box, pick, pool.length); }, reducedMotion() ? 700 : 1900);
+});
+});
+}
+// 風格二：扭蛋機
+function drawGacha(box, pool, pick){
+var minis = sampleItems(pool, 8, null);
+var capColors = ['#f2a7b5','#7fc8a9','#f9be3c','#838BC2','#fbbaa0'];
+var capColor = capColors[Math.floor(Math.random()*capColors.length)];
+var stage = stageBox(box,
+'<div class="gacha" id="gacha-machine">'
++ '<div class="gacha-dome">'
++ minis.map(function(it, idx){
+var left = 8 + (idx % 4) * 24, top = idx < 4 ? 18 : 62;
+return imgTag(it.img, it.name, 'style="left:'+left+'%;top:'+top+'%;animation-delay:'+(idx*0.08)+'s"');
+}).join('')
++ '</div>'
++ '<div class="gacha-body"><div class="gacha-knob"></div>'
++ '<div class="gacha-slot" id="gacha-slot"></div></div>'
++ '</div>'
++ '<div class="draw-caption" id="gacha-caption">扭緊扭緊…（撳一下可以快啲）</div>');
+var machine = document.getElementById('gacha-machine');
+var caption = document.getElementById('gacha-caption');
+var dropped = false;
+function dropCapsule(){
+if(dropped) return;
+dropped = true;
+clearDrawTimers();
+machine.classList.remove('shaking');
+var slot = document.getElementById('gacha-slot');
+slot.innerHTML = '<button class="capsule" id="gacha-capsule" aria-label="扭蛋">'
++ '<span class="cap-top" style="background:'+capColor+'"></span><span class="cap-bot"></span></button>';
+caption.textContent = '扭蛋跌出嚟喇，撳開佢啦 ✨';
+buzz([50,40,50]);
+document.getElementById('gacha-capsule').addEventListener('click', function(){
+var cap = this;
+if(cap.classList.contains('open')) return;
+cap.classList.add('open');
+buzz([40,30,90]);
+drawLater(function(){
+stage.innerHTML = '<div class="gacha-reveal" style="position:relative">'
++ imgTag(pick.img, pick.name)
++ '<div class="draw-caption" id="gacha-reveal-name"></div></div>';
+sparkleBurst(stage.firstChild);
+typeName(document.getElementById('gacha-reveal-name'), pick.char + '・' + pick.name + ' 🎀');
+drawLater(function(){ finishDraw(box, pick, pool.length); }, reducedMotion() ? 600 : 1500);
+}, 480);
+});
+}
+machine.classList.add('shaking');
+drawLater(function(){ machine.classList.add('twisting'); buzz(30); }, reducedMotion() ? 100 : 700);
+drawLater(dropCapsule, reducedMotion() ? 400 : 1700);
+stage.addEventListener('click', function(){ if(!dropped) dropCapsule(); });
+}
+// 風格三：娃娃跳跳
+function drawJump(box, pool, pick){
+var dolls = sampleItems(pool, 12, pick);
+var symbols = ['✦','♥','★','✧','🌸','✦','♥','★'];
+var stage = stageBox(box,
+'<div class="jump-stage" id="jump-stage">'
++ symbols.map(function(sym, idx){
+return '<span class="jump-sym" style="left:'+(6+idx*12)+'%;top:'+(8+(idx%3)*10)+'%;color:'+['#d77485','#f0b429','#7fc8a9'][idx%3]+';animation-delay:'+(idx*0.15)+'s">'+sym+'</span>';
+}).join('')
++ dolls.map(function(it, idx){
+var left = 4 + (idx % 4) * 25, top = 12 + Math.floor(idx/4) * 32;
+return imgTag(it.img, it.name, 'class="jump-doll" data-jump="'+idx+'" style="left:'+left+'%;top:'+top+'%;animation-delay:'+(idx*0.07)+'s"');
+}).join('')
++ '</div>'
++ '<div class="draw-caption">邊隻會留到最後呢…（撳一下可以快啲）</div>');
+var jumpStage = document.getElementById('jump-stage');
+var els = Array.prototype.slice.call(jumpStage.querySelectorAll('.jump-doll'));
+var winnerIdx = dolls.indexOf(pick);
+var losers = els.filter(function(el, idx){ return idx !== winnerIdx; });
+// 洗牌淘汰次序
+for(var i=losers.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = losers[i]; losers[i] = losers[j]; losers[j] = t; }
+var done = false;
+function crownWinner(){
+if(done) return;
+done = true;
+clearDrawTimers();
+losers.forEach(function(el){ el.classList.add('gone'); });
+var winner = els[winnerIdx];
+winner.style.left = 'calc(50% - 70px)';
+winner.style.top = '52px';
+winner.style.width = '140px';
+winner.style.height = '140px';
+winner.classList.add('winner');
+buzz([40,30,90]);
+drawLater(function(){
+sparkleBurst(jumpStage);
+var cap = stage.querySelector('.draw-caption');
+if(cap) typeName(cap, '留到最後嘅係：' + pick.char + '・' + pick.name + ' 🎀');
+}, 500);
+drawLater(function(){ finishDraw(box, pick, pool.length); }, reducedMotion() ? 800 : 2100);
+}
+var stepMs = reducedMotion() ? 60 : 330;
+losers.forEach(function(el, idx){
+drawLater(function(){ el.classList.add('gone'); buzz(10); }, 500 + idx * stepMs);
+});
+drawLater(crownWinner, 500 + losers.length * stepMs + 250);
+stage.addEventListener('click', crownWinner);
+}
+function startDraw(){
+if(drawBusy) return;
+var pool = [];
+selectedRoleList().forEach(function(r){
+(diaoByChar[r.name]||[]).forEach(function(it){ if(ownedItemIds[it.id]==='exact') pool.push(it); });
+});
+var box = document.getElementById('draw-result');
+if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有公仔</div>'; return; }
+var pick = pool[Math.floor(Math.random()*pool.length)];
+if(drawStyle === 'instant'){ finishDraw(box, pick, pool.length); return; }
+drawBusy = true;
+var btn = document.getElementById('btn-draw');
+if(btn){ btn.disabled = true; btn.textContent = '抽緊…'; }
+if(drawStyle === 'gacha') drawGacha(box, pool, pick);
+else if(drawStyle === 'jump') drawJump(box, pool, pick);
+else drawPai(box, pool, pick);
+}
+
 function bindEvents(){
 document.querySelectorAll('.role-chip').forEach(function(chip){
 chip.addEventListener('click', function(){
@@ -590,21 +878,16 @@ renderGrid();
 var search = document.getElementById('search');
 if(search) search.addEventListener('input', function(){ searchText = search.value.trim(); renderGrid(); });
 
+document.querySelectorAll('.draw-style-chip').forEach(function(chip){
+chip.addEventListener('click', function(){
+if(drawBusy) return;
+drawStyle = chip.getAttribute('data-draw-style');
+try{ localStorage.setItem('chiikawa_test_draw_style', drawStyle); }catch(e){}
+document.querySelectorAll('.draw-style-chip').forEach(function(c){ c.classList.toggle('active', c===chip); });
+});
+});
 var drawBtn = document.getElementById('btn-draw');
-if(drawBtn) drawBtn.addEventListener('click', function(){
-var pool = [];
-selectedRoleList().forEach(function(r){
-(diaoByChar[r.name]||[]).forEach(function(it){ if(ownedItemIds[it.id]==='exact') pool.push(it); });
-});
-var box = document.getElementById('draw-result');
-if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有公仔</div>'; return; }
-var pick = pool[Math.floor(Math.random()*pool.length)];
-box.style.display='block';
-box.innerHTML = imgTag(pick.img, pick.name)
-+ '<div class="dn">'+esc(pick.char)+'・'+esc(pick.name)+'</div>'
-+ '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有公仔入面抽（測試，唔儲存）</div>';
-try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()})); }catch(e){}
-});
+if(drawBtn) drawBtn.addEventListener('click', startDraw);
 }
 
 // ===== 底部三分頁（原版 showPage）=====
