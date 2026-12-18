@@ -151,8 +151,8 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .cal-modal-info .cal-modal-role{color:var(--accent);font-weight:600}
 /* ===== 抽選風格 menu + 儀式動畫（測試）===== */
 .draw-style-label{font-size:12px;color:var(--text-soft);font-weight:700;letter-spacing:1px;margin:2px 0 8px}
-.draw-style-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
-.draw-style-chip{border:1.5px solid var(--border);background:var(--warm);border-radius:16px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--text-soft);font-weight:700;transition:all .2s}
+.draw-style-row{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin-bottom:14px}
+.draw-style-chip{flex:1;min-width:0;white-space:nowrap;border:1.5px solid var(--border);background:var(--warm);border-radius:16px;padding:6px 4px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--text-soft);font-weight:700;transition:all .2s}
 .draw-style-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .draw-stage{position:relative;margin-top:14px;min-height:120px}
 .draw-caption{font-size:13px;font-weight:700;color:var(--accent);margin-top:10px;min-height:20px}
@@ -161,22 +161,20 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .sparkle{position:absolute;pointer-events:none;font-size:18px;animation:sparkleFly .9s ease-out forwards;z-index:5}
 @keyframes sparkleFly{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(120deg);opacity:0}}
 /* 綠頭牌 */
-.pai-tray{background:linear-gradient(180deg,#7a4a2b,#96603a);border-radius:18px;padding:16px 12px 12px;box-shadow:inset 0 2px 0 rgba(255,220,160,.5),0 6px 18px rgba(122,74,43,.25)}
-.pai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
-.pai{aspect-ratio:3/4.4;perspective:600px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;animation:paiIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.pai-tray{background:linear-gradient(180deg,#8a3b2e,#6e2b20);border:3px solid #c99a3c;border-radius:14px;padding:14px 10px;box-shadow:inset 0 0 0 2px rgba(255,214,120,.35),0 6px 18px rgba(110,43,32,.3)}
+.pai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}
+.pai{aspect-ratio:1/2.9;perspective:600px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;animation:paiIn .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes paiIn{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
-.pai-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d}
+.pai-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d;display:block}
 .pai.flipped .pai-inner{transform:rotateY(180deg)}
-.pai-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.pai-front{background:linear-gradient(160deg,#3f9e6e,#2c7a52 60%,#256b47);border:2px solid #d9b45c;box-shadow:inset 0 0 0 3px rgba(217,180,92,.35),0 4px 10px rgba(0,0,0,.25);color:#ffe9b0}
-.pai-front img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d9b45c;background:#fff}
-.pai-front .pai-q{font-size:20px;font-weight:700}
-.pai-front .pai-word{writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;font-weight:700}
-.pai-back{background:#fff8ee;border:2px solid #d9b45c;transform:rotateY(180deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.pai-back img{width:82%;height:82%;object-fit:contain}
+.pai-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.pai-front{background:linear-gradient(90deg,#e8dcc0,#fff8e6 45%,#f3e7c8);border:1.5px solid #c9a44c;box-shadow:inset 0 0 0 2px rgba(201,164,76,.25),0 3px 8px rgba(0,0,0,.3)}
+.pai-head{width:100%;height:24%;min-height:44px;background:linear-gradient(180deg,#2e7d5b,#1f5c40);display:flex;align-items:center;justify-content:center;border-bottom:2px solid #c9a44c;flex-shrink:0}
+.pai-head img{width:38px;height:38px;object-fit:cover;border-radius:50%;filter:brightness(0) invert(1);opacity:.92}
+.pai-body{flex:1;width:100%}
+.pai-back{background:#fff8ee;border:1.5px solid #c9a44c;transform:rotateY(180deg);box-shadow:0 3px 8px rgba(0,0,0,.25);justify-content:center}
+.pai-back img{width:92%;height:92%;object-fit:contain}
 .pai.dim{opacity:.35;filter:grayscale(60%);transform:scale(.94);transition:all .5s}
-.pai:not(.dim):hover .pai-inner{transform:translateY(-4px)}
-.pai.flipped:hover .pai-inner{transform:rotateY(180deg)}
 /* 扭蛋機 */
 .gacha{width:210px;margin:0 auto}
 .gacha-dome{position:relative;width:190px;height:170px;margin:0 auto;border-radius:95px 95px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(253,240,242,.55));border:3px solid var(--accent-light);overflow:hidden}
@@ -311,10 +309,10 @@ var subCat = '全部';
 var searchText = '';
 // 抽選風格（測試）：綠頭牌翻牌子（預設）/ 扭蛋機 / 娃娃跳跳 / 簡單直出；記住上次揀邊種
 var DRAW_STYLES = [
-{key:'pai', label:'🟩 綠頭牌翻牌子'},
-{key:'gacha', label:'🔮 扭蛋機'},
-{key:'jump', label:'🐰 娃娃跳跳'},
-{key:'instant', label:'⚡ 簡單直出'}
+{key:'pai', label:'翻牌子'},
+{key:'gacha', label:'扭蛋機'},
+{key:'jump', label:'娃娃跳'},
+{key:'instant', label:'直出'}
 ];
 var drawStyle = 'pai';
 try{ var savedStyle = localStorage.getItem('chiikawa_test_draw_style'); if(DRAW_STYLES.some(function(st){ return st.key===savedStyle; })) drawStyle = savedStyle; }catch(e){}
@@ -691,15 +689,13 @@ return document.getElementById('draw-stage');
 }
 // 風格一：綠頭牌翻牌子（盲盒式，撳邊塊都係揭曉抽中嗰隻）
 function drawPai(box, pool, pick){
-var roles = selectedRoleList();
-var icons = [];
-for(var i=0;i<6;i++) icons.push(roles[Math.floor(Math.random()*roles.length)]);
+var icons = sampleItems(ROLES, 8, null);
 var stage = stageBox(box,
 '<div class="pai-tray"><div class="pai-grid">'
 + icons.map(function(r, idx){
 return '<button class="pai" data-pai="'+idx+'" style="animation-delay:'+(idx*0.09)+'s" aria-label="綠頭牌">'
 + '<span class="pai-inner" style="display:block">'
-+ '<span class="pai-face pai-front"><img src="'+esc(r.icon)+'" alt=""><span class="pai-q">？</span><span class="pai-word">綠頭牌</span></span>'
++ '<span class="pai-face pai-front"><span class="pai-head"><img src="'+esc(r.icon)+'" alt=""></span><span class="pai-body"></span></span>'
 + '<span class="pai-face pai-back">'+imgTag(pick.img, pick.name)+'</span>'
 + '</span></button>';
 }).join('')
