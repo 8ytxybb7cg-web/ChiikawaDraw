@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#f4a9b8">
-<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑同 JIWU自嘲熊圖鑑，只顯示吊娃">
+<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑、JIWU自嘲熊圖鑑同 JIWU代購目錄，顯示吊娃加地區限定等已擁有件">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
 :root{
@@ -141,11 +141,11 @@ footer a{color:var(--accent)}
 
 
 <div id="app">
-<div class="loading" id="loading">載入緊吊娃目錄同收藏紀錄…🌸</div>
+<div class="loading" id="loading">載入緊目錄同收藏紀錄…🌸</div>
 </div>
 
 <footer>
-資料來源：<a href="https://jiwusales.github.io/jiwusales_chiikawa/" target="_blank" rel="noopener">JIWU寶寶圖鑑</a>、<a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank" rel="noopener">JIWU自嘲熊圖鑑</a>（目錄及圖片）<br>
+資料來源：<a href="https://jiwusales.github.io/jiwusales_chiikawa/" target="_blank" rel="noopener">JIWU寶寶圖鑑</a>、<a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank" rel="noopener">JIWU自嘲熊圖鑑</a>、<a href="https://jiwusales.github.io/jiwu_menu/" target="_blank" rel="noopener">JIWU代購目錄</a>（目錄及圖片；代購目錄嗰 8 件係 2026-12-18 快照，嗰邊唔俾跨站即時讀取）<br>
 測試版只讀取資料，唔會寫入 Supabase；正式版頁面不受影響。
 </footer>
 
@@ -193,9 +193,25 @@ var SUPABASE_URL = 'https://myrhatzdypiwwgmmfbuw.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_bnnah-2fsCaQnKZDoKNJQw_NuYQVvKi';
 // 你現有收藏 item_key 前綴（長先）；前綴本身就係上面嘅角色名
 var PREFIXES = ['可樂餅','吉伊','小八','兔兔','小桃','古本','師傅','栗子','風獅','大舅','其他'];
+// Wong 2026-12-18 要求加返：jiwu 有但唔係「吊娃」分類嘅 29 件已擁有公仔（港／台／韓／中／地區限定等）。
+// 唔成個分類加（娃 644 行、景品 816 行、中 426 行…成類加會多 2,292 行非吊娃），只精確加呢 29 件。
+var EXTRA_OWNED = {};
+['小桃|珍珠雞','兔兔|燒賣','其他|黑色流星','其他|哭哭奇美拉','其他|黃綠虫','其他|粉虫','其他|樂園迷你乳酸菌超人','小桃|手捧','吉伊|韓服','栗子|乾蒸牛肉燒賣','風獅|腸粉','古本|蝦餃','其他|小惡魔','大舅|西裝熊','兔兔|上海復古風','吉伊|蘿蔔垂耳兔','吉伊|毛絨娃筆','小八|機長','小八|韓服','小八|臘腸卷','吉伊|711豆豆眼','小八|山梨葡萄','兔兔|新年','吉伊|蛋黃千層糕','吉伊|空港機長','師傅|馬拉糕','大舅|拉麵','吉伊|宮崎芒果','吉伊|山梨葡萄'].forEach(function(k){ EXTRA_OWNED[k]=1; });
+// JIWU代購目錄（jiwu_menu）搵到、但寶寶／自嘲熊圖鑑冇嘅 8 件已擁有吊娃。
+// 代購目錄 API 有來源限制（跨站讀會 403），所以用 2026-12-18 快照寫入，唔即時讀取。
+var MENU_SNAPSHOT = [
+{char:'吉伊', type:'吊娃', name:'地區機長', jan:'4570085477098', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ckw00200_6d0f2d16.png', url:'', size:''},
+{char:'兔兔', type:'吊娃', name:'討伐景品', jan:'', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/00015usagi_b979b622.png', url:'', size:'H130'},
+{char:'兔兔', type:'吊娃', name:'蛙鏡', jan:'4571609369325', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/usagi00273_e48a55b9.png', url:'https://chiikawamarket.jp/products/4571609369325', size:'135x105x55'},
+{char:'其他', type:'吊娃', name:'魔法哭哭哥布林', jan:'4571609342052', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ot00002_8bddd081.png', url:'https://chiikawamarket.jp/products/4571609342052', size:'110x110x45'},
+{char:'其他', type:'吊娃', name:'魔法小甲蟲', jan:'4582662970410', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ot00001_7df37a25.png', url:'https://chiikawamarket.jp/products/4582662970410', size:'90x80x45'},
+{char:'其他', type:'吊娃', name:'魔法那孩子', jan:'4571609342069', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ot00004_12bd2c91.png', url:'https://chiikawamarket.jp/products/4571609342069', size:'110x100x150'},
+{char:'其他', type:'吊娃', name:'魔法奧德', jan:'4571609342045', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ot00007_a52ae73c.png', url:'https://chiikawamarket.jp/products/4571609342045', size:'215x160x80'},
+{char:'其他', type:'吊娃', name:'爺爺管理員', jan:'4571609369561', img:'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/ngn00572_55d6e1c4.png', url:'https://nagano-market.jp/products/4571609369561', size:'200x125x70'}
+];
 
 var catalogue = {};  // 角色名 -> [全部類型 items]（畀對數報告用）
-var diaoByChar = {}; // 角色名 -> [吊娃 items]
+var diaoByChar = {}; // 角色名 -> [目錄 items：吊娃＋加返嘅地區限定等已擁有件]
 var ownedKeys = [];  // Supabase item_key 清單
 var historyDates = []; // Supabase 抽選紀錄日期（只讀，計連續天數）
 var historyEntries = []; // 完整抽選紀錄（月曆/最近紀錄，只讀）
@@ -335,7 +351,7 @@ var app = document.getElementById('app');
 var matchedOwned = matchExact.length + matchFuzzy.length;
 var html = '<div class="page'+(currentPage==='home' ? ' active' : '')+'" id="page-home">'
 + '<div class="hero"><h1>吊娃圖鑑測試版 🎀</h1>'
-+ '<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，只顯示「吊娃」；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>'
++ '<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，顯示「吊娃」加地區限定等已擁有件；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>'
 + (updatedLine ? '<p style="margin-top:6px">'+esc(updatedLine)+'</p>' : '')
 + '</div>';
 
@@ -345,7 +361,7 @@ html += '<div class="stats-bar">'
 + '<div class="stat-item"><div class="stat-num">'+totalDiaoRows()+'</div><div class="stat-label">圖鑑總數</div></div>'
 + '<div class="stat-item"><div class="stat-num">'+calcStreak()+'</div><div class="stat-label">連續天數</div></div>'
 + '</div>'
-+ '<div class="stats-note">測試版「已擁有」只計對到目錄嘅收藏（準確 '+matchExact.length+' ＋ 疑似 '+matchFuzzy.length+'，你收藏總數 '+ownedKeys.length+' 件）；<br>「圖鑑總數」係吊娃行數（'+uniqueJanCount()+' 個 JAN，套裝會喺多個角色重覆出現）。</div>';
++ '<div class="stats-note">測試版「已擁有」只計對到目錄嘅收藏（準確 '+matchExact.length+' ＋ 疑似 '+matchFuzzy.length+'，你收藏總數 '+ownedKeys.length+' 件）；<br>「圖鑑總數」係目錄行數（吊娃加地區限定等加返嘅件，'+uniqueJanCount()+' 個 JAN，套裝會喺多個角色重覆出現）。</div>';
 
 // 角色篩選（多選）：小可愛圓形圖（原版設計）
 html += '<div class="role-filter-section">'
@@ -361,7 +377,7 @@ return '<button class="role-chip'+(selectedRoles[r.key] ? ' active' : '')+'" dat
 
 // 每日抽選（測試）
 html += '<div class="card draw-card"><h2>今日掛邊隻？🎲</h2>'
-+ '<button class="btn-draw" id="btn-draw">抽一隻已擁有吊娃</button>'
++ '<button class="btn-draw" id="btn-draw">抽一隻已擁有公仔</button>'
 + '<div class="draw-result" id="draw-result"></div>'
 + '<div class="draw-note">喺上面揀咗嘅角色入面抽；測試版抽選唔會儲存去 Supabase，唔影響正式版紀錄。</div></div>';
 
@@ -410,7 +426,7 @@ html += '<div class="card" style="margin-top:16px"><h2>對數報告 📋</h2>'
 + '<p>你收藏共 <b>'+ownedKeys.length+'</b> 件：準確對到 <b>'+matchExact.length+'</b> 件、疑似對到 <b>'+matchFuzzy.length+'</b> 件、對唔到 <b>'+matchUnmatched.length+'</b> 件。</p>'
 + '<p>大舅（自嘲熊）已經加返，用 JIWU自嘲熊圖鑑「白熊」吊娃目錄：你 '+bearOwned+' 件大舅收藏入面準確對到 <b>'+bearExact+'</b> 件'
 + (bearOwned-bearExact>0 ? '，剩低 '+(bearOwned-bearExact)+' 件喺下面對唔到名單入面' : '')+'。可樂餅都用返自嘲熊圖鑑嗰邊嘅吊娃目錄。</p>'
-+ '<p>對唔到入面，<b>'+otherType.length+'</b> 件其實 jiwu 有，只係分類唔係「吊娃」（多數係港／台／韓／中／地區限定）；其餘 <b>'+notFound.length+'</b> 件兩個目錄都搵唔到。地區限定類同吊娃喺同一個資料檔入面，之後想包埋只係改篩選條件，隨時加得。</p>';
++ '<p>之前「jiwu 有但唔係吊娃分類」嗰 29 件（港／台／韓／中／地區限定等）已經加返入目錄；另外喺 JIWU代購目錄（jiwu_menu）搵到 8 件圖鑑冇嘅已擁有吊娃（地區機長、討伐景品、蛙鏡、魔法系列四件、爺爺管理員），用快照加咗入嚟。剩低對唔到嘅 <b>'+matchUnmatched.length+'</b> 件，喺寶寶圖鑑、自嘲熊圖鑑同代購目錄都搵唔到精確對應。</p>';
 
 if(matchFuzzy.length){
 html += '<details><summary>疑似對到（'+matchFuzzy.length+' 件，請你眼睇確認）</summary><div class="report-list">'
@@ -465,7 +481,7 @@ return esc(r.name)+' '+ownedCountForRole(r)+'/'+(diaoByChar[r.name]||[]).length;
 var collRole = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
 var items = (diaoByChar[collRole.name]||[]).slice();
 var cc = document.getElementById('coll-count');
-if(cc) cc.textContent = collRole.name+'吊娃 '+items.length+' 件・已擁有 '+ownedCountForRole(collRole)+' 件';
+if(cc) cc.textContent = collRole.name+'目錄 '+items.length+' 件・已擁有 '+ownedCountForRole(collRole)+' 件';
 if(filterMode==='owned') items = items.filter(function(it){ return ownedItemIds[it.id]; });
 if(filterMode==='notowned') items = items.filter(function(it){ return !ownedItemIds[it.id]; });
 if(searchText){
@@ -473,7 +489,7 @@ var q = norm(searchText);
 items = items.filter(function(it){ return norm(it.name).indexOf(q)>=0 || (it.jan && it.jan.indexOf(searchText)>=0); });
 }
 if(!items.length){
-wrap.innerHTML = '<div class="empty">冇符合嘅吊娃<br>（「其他」喺 jiwu 冇「吊娃」分類，嗰邊用流星、甲蟲、鎧甲人等角色名做分類）</div>';
+wrap.innerHTML = '<div class="empty">冇符合嘅公仔</div>';
 return;
 }
 wrap.innerHTML = '<div class="grid">' + items.map(function(it){
@@ -527,12 +543,12 @@ selectedRoleList().forEach(function(r){
 (diaoByChar[r.name]||[]).forEach(function(it){ if(ownedItemIds[it.id]==='exact') pool.push(it); });
 });
 var box = document.getElementById('draw-result');
-if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有吊娃</div>'; return; }
+if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有公仔</div>'; return; }
 var pick = pool[Math.floor(Math.random()*pool.length)];
 box.style.display='block';
 box.innerHTML = imgTag(pick.img, pick.name)
 + '<div class="dn">'+esc(pick.char)+'・'+esc(pick.name)+'</div>'
-+ '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有吊娃入面抽（測試，唔儲存）</div>';
++ '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有公仔入面抽（測試，唔儲存）</div>';
 try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()})); }catch(e){}
 });
 }
@@ -648,7 +664,19 @@ if(updated.nagano) parts.push('自嘲熊圖鑑更新：'+updated.nagano);
 updatedLine = parts.join('・');
 
 ROLES.forEach(function(role){
-diaoByChar[role.name] = (catalogue[role.name]||[]).filter(function(it){ return it.type === '吊娃'; });
+diaoByChar[role.name] = (catalogue[role.name]||[]).filter(function(it){
+return it.type === '吊娃' || EXTRA_OWNED[role.name+'|'+it.name];
+});
+});
+MENU_SNAPSHOT.forEach(function(m){
+var role = ROLES.filter(function(r){ return r.name===m.char; })[0];
+if(!role) return;
+var exists = (diaoByChar[m.char]||[]).some(function(it){ return it.name===m.name; });
+if(exists) return;
+diaoByChar[m.char].push({
+id: m.char+'|'+(m.jan||'nojan')+'|'+m.name, char:m.char, roleKey:role.key,
+type:m.type, name:m.name, jan:m.jan, img:m.img, url:m.url, size:m.size, jpName:''
+});
 });
 matchOwned();
 render();
