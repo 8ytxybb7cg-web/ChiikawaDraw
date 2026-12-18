@@ -242,8 +242,6 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .slot-machine.jackpot .slot-light{animation-duration:.22s}
 @keyframes jackpotPop{0%{transform:scale(.3) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes slotGlow{from{box-shadow:inset 0 0 0 2px rgba(255,240,200,.55),0 0 6px rgba(240,180,41,.35)}to{box-shadow:inset 0 0 0 2px rgba(255,240,200,.9),0 0 30px rgba(240,180,41,.95)}}
-.slot-coin{position:absolute;top:-8px;pointer-events:none;font-size:20px;z-index:6;animation:coinFall 1.3s ease-in forwards}
-@keyframes coinFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){
 .pai,.gcap,.slot-light,.slot-machine.pulled .slot-lever-arm{animation-duration:.01s;animation-iteration-count:1}
 }
@@ -905,14 +903,14 @@ ctx.scale(dpr, dpr);
 var colors = ['#d77485','#f0b429','#7fc8a9','#f2a7b5','#838BC2','#f9be3c','#fff3b0'];
 var parts = [];
 // 中央爆發星星
-for(var i=0;i<90;i++){
+for(var i=0;i<120;i++){
 var ang = Math.random() * Math.PI * 2, spd = 2.5 + Math.random() * 8;
 parts.push({kind:'star', x:W/2, y:H*0.42, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd - 3,
 size:6 + Math.random()*13, rot:Math.random()*Math.PI, vr:(Math.random()-0.5)*0.3,
 color:colors[i % colors.length]});
 }
 // 由頂跌落嘅彩帶
-for(var j=0;j<130;j++){
+for(var j=0;j<160;j++){
 parts.push({kind:'ribbon', x:Math.random()*W, y:-30 - Math.random()*H*0.55,
 vx:(Math.random()-0.5)*1.6, vy:2 + Math.random()*3.2,
 w:5 + Math.random()*6, h:9 + Math.random()*13, rot:Math.random()*Math.PI,
@@ -990,25 +988,12 @@ var machine = document.getElementById('slot-machine');
 var caption = document.getElementById('slot-caption');
 var windows = Array.prototype.slice.call(stage.querySelectorAll('.slot-window'));
 var landedCount = 0, jackpotDone = false;
-function coinBurst(){
-var symbols = ['🪙','★','🪙','✦','🪙','♥'];
-for(var i=0;i<22;i++){
-var coin = document.createElement('span');
-coin.className = 'slot-coin';
-coin.textContent = symbols[i % symbols.length];
-coin.style.left = (4 + Math.random()*90) + '%';
-coin.style.animationDelay = (Math.random()*0.45) + 's';
-stage.appendChild(coin);
-(function(el){ setTimeout(function(){ el.remove(); }, 2000); })(coin);
-}
-}
 function jackpot(){
 if(jackpotDone) return;
 jackpotDone = true;
 clearDrawTimers();
 machine.classList.add('jackpot');
 buzz([60,50,60,50,140]);
-coinBurst();
 sparkleBurst(stage);
 jackpotFullscreenFX();
 if(caption) typeName(caption, '三隻一樣！就係佢喇：' + pick.char + '・' + pick.name + ' 🎀');
