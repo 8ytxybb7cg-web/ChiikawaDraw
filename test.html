@@ -312,7 +312,7 @@ var DRAW_STYLES = [
 {key:'pai', label:'翻牌子'},
 {key:'gacha', label:'扭蛋機'},
 {key:'jump', label:'娃娃跳'},
-{key:'instant', label:'直出'}
+{key:'instant', label:'快速'}
 ];
 var drawStyle = 'pai';
 try{ var savedStyle = localStorage.getItem('chiikawa_test_draw_style'); if(DRAW_STYLES.some(function(st){ return st.key===savedStyle; })) drawStyle = savedStyle; }catch(e){}
