@@ -14,6 +14,7 @@
 --accent:#d77485; --accent-light:#f5c0c8; --accent-soft:#fdf0f2;
 --cream:#fdf8f2; --warm:#f9f0e8; --text:#3d2f2f; --text-soft:#8a7070; --border:#ede0d8;
 --white:#fff; --shadow:0 4px 20px rgba(180,100,110,.10); --amber:#b97a1e; --amber-soft:#fdf3e0;
+--char-color:#d77485; --char-dark:#af5e6c; --char-on:#fff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--cream);color:var(--text);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
@@ -86,6 +87,20 @@ footer a{color:var(--accent)}
 .nav-tab span{font-size:10px;font-weight:600}
 .page{display:none;padding-bottom:20px}
 .page.active{display:block}
+
+/* ===== 收藏圖鑑：跟所選角色代表色（頁首角色圖圈色）===== */
+body[data-page="collection"] .header-title{color:var(--char-dark)}
+body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
+#page-collection .collection-header{background:linear-gradient(180deg,color-mix(in srgb,var(--char-color) 10%,#fff),#fff);border-bottom-color:color-mix(in srgb,var(--char-color) 35%,#fff)}
+#page-collection .search-bar:focus-within{border-color:var(--char-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--char-color) 20%,transparent)}
+#page-collection .coll-tab.active{background:color-mix(in srgb,var(--char-color) 88%,#000);color:var(--char-on);border-color:var(--char-dark)}
+#page-collection .subcat-chip.active{background:color-mix(in srgb,var(--char-color) 10%,#fff);color:var(--char-dark);border-color:var(--char-color)}
+#page-collection .chip.active{background:color-mix(in srgb,var(--char-color) 10%,#fff);color:var(--char-dark);border-color:var(--char-color)}
+#page-collection .coll-count{color:var(--char-dark);font-weight:600}
+#page-collection .badge.owned{background:var(--char-dark);color:#fff}
+#page-collection .card h2{color:var(--char-dark)}
+#page-collection summary{color:var(--char-dark)}
+#page-collection .report-list .tag{background:color-mix(in srgb,var(--char-color) 10%,#fff);color:var(--char-dark)}
 /* ===== 原版 COLLECTION header/tabs ===== */
 .collection-header{padding:16px 16px 8px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:50px;z-index:100}
 .search-bar{display:flex;align-items:center;gap:8px;background:var(--warm);border-radius:12px;padding:8px 12px;border:1.5px solid var(--border)}
@@ -97,7 +112,6 @@ footer a{color:var(--accent)}
 .coll-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .subcat-row{display:flex;gap:6px;padding:8px 0 2px;overflow-x:auto;scrollbar-width:none;align-items:center}
 .subcat-row::-webkit-scrollbar{display:none}
-.subcat-label{flex-shrink:0;font-size:11px;color:var(--text-soft);font-weight:700;letter-spacing:1px}
 .subcat-chip{flex-shrink:0;padding:4px 11px;border-radius:16px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--text-soft);background:var(--warm);font-family:inherit}
 .subcat-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-light)}
 .coll-count{margin:12px 16px;font-size:11.5px;color:var(--text-soft);text-align:center}
@@ -178,17 +192,17 @@ footer a{color:var(--accent)}
 // ===== CONFIG =====
 // 角色清單、次序、圓形小可愛圖同圈色，全部跟返原版 index.html 嘅 ROLE_CONFIG
 var ROLES = [
-{key:'chii',     name:'吉伊',   color:'#d77485', icon:'https://i.postimg.cc/vZDs4YNZ/icon.png',                 src:'chiikawa', sheet:'吉伊'},
-{key:'hachi',    name:'小八',   color:'#6293b8', icon:'https://i.postimg.cc/sDTzfQKL/icon.png',                 src:'chiikawa', sheet:'小八'},
-{key:'usagi',    name:'兔兔',   color:'#f9be3c', icon:'https://i.postimg.cc/xdzVPsYr/icon.png',                 src:'chiikawa', sheet:'兔兔'},
-{key:'momo',     name:'小桃',   color:'#838BC2', icon:'https://i.postimg.cc/9MP36rrJ/icon.png',                 src:'chiikawa', sheet:'小桃'},
-{key:'furu',     name:'古本',   color:'#eb9e97', icon:'https://i.postimg.cc/nh5t7yyY/icon.png',                 src:'chiikawa', sheet:'古本'},
-{key:'master',   name:'師傅',   color:'#CCAFA5', icon:'https://i.postimg.cc/fTq4Q4Rn/icon.png',                 src:'chiikawa', sheet:'師傅'},
-{key:'kuri',     name:'栗子',   color:'#94C973', icon:'https://i.postimg.cc/FzGMK8bS/icon.png',                 src:'chiikawa', sheet:'栗子'},
-{key:'shisa',    name:'風獅',   color:'#FBAA60', icon:'https://i.postimg.cc/660Jz4sQ/icon.png',                 src:'chiikawa', sheet:'獅薩'},
-{key:'jokebear', name:'大舅',   color:'#eca4b1', icon:'https://i.postimg.cc/d3qMwwCv/fen-yeicon-zhong-zheng.png', src:'nagano',  sheet:'白熊'},
-{key:'korokke',  name:'可樂餅', color:'#FBAA60', icon:'https://i.postimg.cc/HkkZXMWS/icon.png',                 src:'nagano',  sheet:'可樂餅'},
-{key:'others',   name:'其他',   color:'#45818e', icon:'https://i.postimg.cc/63xJbd58/icon.png',                 src:'chiikawa', sheet:'其他角色'}
+{key:'chii',     name:'吉伊',   color:'#d77485', dark:'#af5e6c', on:'#fff', icon:'https://i.postimg.cc/vZDs4YNZ/icon.png',                 src:'chiikawa', sheet:'吉伊'},
+{key:'hachi',    name:'小八',   color:'#6293b8', dark:'#507896', on:'#fff', icon:'https://i.postimg.cc/sDTzfQKL/icon.png',                 src:'chiikawa', sheet:'小八'},
+{key:'usagi',    name:'兔兔',   color:'#f9be3c', dark:'#8e6c22', on:'#3d2f2f', icon:'https://i.postimg.cc/xdzVPsYr/icon.png',                 src:'chiikawa', sheet:'兔兔'},
+{key:'momo',     name:'小桃',   color:'#838BC2', dark:'#6b719e', on:'#fff', icon:'https://i.postimg.cc/9MP36rrJ/icon.png',                 src:'chiikawa', sheet:'小桃'},
+{key:'furu',     name:'古本',   color:'#eb9e97', dark:'#9c6964', on:'#3d2f2f', icon:'https://i.postimg.cc/nh5t7yyY/icon.png',                 src:'chiikawa', sheet:'古本'},
+{key:'master',   name:'師傅',   color:'#CCAFA5', dark:'#816e68', on:'#3d2f2f', icon:'https://i.postimg.cc/fTq4Q4Rn/icon.png',                 src:'chiikawa', sheet:'師傅'},
+{key:'kuri',     name:'栗子',   color:'#94C973', dark:'#5d7f48', on:'#3d2f2f', icon:'https://i.postimg.cc/FzGMK8bS/icon.png',                 src:'chiikawa', sheet:'栗子'},
+{key:'shisa',    name:'風獅',   color:'#FBAA60', dark:'#9e6b3d', on:'#3d2f2f', icon:'https://i.postimg.cc/660Jz4sQ/icon.png',                 src:'chiikawa', sheet:'獅薩'},
+{key:'jokebear', name:'大舅',   color:'#eca4b1', dark:'#956770', on:'#3d2f2f', icon:'https://i.postimg.cc/d3qMwwCv/fen-yeicon-zhong-zheng.png', src:'nagano',  sheet:'白熊'},
+{key:'korokke',  name:'可樂餅', color:'#FBAA60', dark:'#9e6b3d', on:'#3d2f2f', icon:'https://i.postimg.cc/HkkZXMWS/icon.png',                 src:'nagano',  sheet:'可樂餅'},
+{key:'others',   name:'其他',   color:'#45818e', dark:'#427b87', on:'#fff', icon:'https://i.postimg.cc/63xJbd58/icon.png',                 src:'chiikawa', sheet:'其他角色'}
 ];
 var BASES = {
 chiikawa:'https://jiwusales.github.io/jiwusales_chiikawa/data/',
@@ -230,12 +244,19 @@ var ownedItemIds = {}; // item.id -> 'exact' | 'fuzzy'
 var selectedRoles = {}; // key -> true（多選，預設全選，同原版一樣）
 ROLES.forEach(function(r){ selectedRoles[r.key] = true; });
 var filterMode = 'all'; // all | owned | notowned
-// 次級分類（測試）：Chiikawa 角色目錄包吊娃＋地區／台／韓／港／中；大舅、可樂餅（nagano）維持現狀唔擴充
+// 分類篩選（測試）：Chiikawa 角色目錄包吊娃＋地區／台／韓／港／中；大舅、可樂餅（nagano）維持現狀唔擴充
 var SUBCATS = ['全部','吊娃','地區','台','韓','港','中'];
 var REGIONAL_TYPES = {'吊娃':1,'地區':1,'台':1,'韓':1,'港':1,'中':1};
 var subCat = '全部';
 var searchText = '';
 
+function applyCharColor(){
+var role = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
+var root = document.documentElement.style;
+root.setProperty('--char-color', role.color);
+root.setProperty('--char-dark', role.dark || role.color);
+root.setProperty('--char-on', role.on || '#fff');
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function norm(s){return String(s||'').replace(/[\s　\-_·・、,，.。()（）\[\]\/／~～'"「」『』:：]/g,'').toLowerCase();}
 function showToast(msg){
@@ -356,6 +377,8 @@ return streak;
 }
 
 function render(){
+applyCharColor();
+document.body.setAttribute('data-page', currentPage);
 var app = document.getElementById('app');
 var matchedOwned = matchExact.length + matchFuzzy.length;
 var html = '<div class="page'+(currentPage==='home' ? ' active' : '')+'" id="page-home">'
@@ -416,7 +439,7 @@ html += '<div class="page'+(currentPage==='collection' ? ' active' : '')+'" id="
 return '<button class="coll-tab'+(collRoleKey===r.key ? ' active' : '')+'" data-coll-role="'+r.key+'">'+esc(r.name)+'</button>';
 }).join('')
 + '</div>'
-+ '<div class="subcat-row" id="subcat-row"><span class="subcat-label">次級分類</span>'
++ '<div class="subcat-row" id="subcat-row">'
 + SUBCATS.map(function(t){ return '<button class="subcat-chip'+(subCat===t ? ' active' : '')+'" data-subcat="'+t+'">'+t+'</button>'; }).join('')
 + '</div></div>'
 + '<div class="coll-count" id="coll-count"></div>';
@@ -438,7 +461,7 @@ html += '<div class="card" style="margin-top:16px"><h2>對數報告 📋</h2>'
 + '<p>你收藏共 <b>'+ownedKeys.length+'</b> 件：準確對到 <b>'+matchExact.length+'</b> 件、疑似對到 <b>'+matchFuzzy.length+'</b> 件、對唔到 <b>'+matchUnmatched.length+'</b> 件。</p>'
 + '<p>大舅（自嘲熊）已經加返，用 JIWU自嘲熊圖鑑「白熊」吊娃目錄：你 '+bearOwned+' 件大舅收藏入面準確對到 <b>'+bearExact+'</b> 件'
 + (bearOwned-bearExact>0 ? '，剩低 '+(bearOwned-bearExact)+' 件喺下面對唔到名單入面' : '')+'。可樂餅都用返自嘲熊圖鑑嗰邊嘅吊娃目錄。</p>'
-+ '<p>測試版而家每個 Chiikawa 角色都加入「吊娃、地區、台、韓、港、中」全部分類（收藏圖鑑有次級分類篩選），之前精確加返嗰 29 件已包喺入面唔重覆；大舅同可樂餅維持現狀，冇擴充地區分類。另外喺 JIWU代購目錄（jiwu_menu）搵到 8 件圖鑑冇嘅已擁有吊娃（地區機長、討伐景品、蛙鏡、魔法系列四件、爺爺管理員），用快照加咗入嚟。剩低對唔到嘅 <b>'+matchUnmatched.length+'</b> 件，喺寶寶圖鑑、自嘲熊圖鑑同代購目錄都搵唔到精確對應。</p>';
++ '<p>測試版而家每個 Chiikawa 角色都加入「吊娃、地區、台、韓、港、中」全部分類（收藏圖鑑可以按分類篩選），之前精確加返嗰 29 件已包喺入面唔重覆；大舅同可樂餅維持現狀，冇擴充地區分類。另外喺 JIWU代購目錄（jiwu_menu）搵到 8 件圖鑑冇嘅已擁有吊娃（地區機長、討伐景品、蛙鏡、魔法系列四件、爺爺管理員），用快照加咗入嚟。剩低對唔到嘅 <b>'+matchUnmatched.length+'</b> 件，喺寶寶圖鑑、自嘲熊圖鑑同代購目錄都搵唔到精確對應。</p>';
 
 if(matchFuzzy.length){
 html += '<details><summary>疑似對到（'+matchFuzzy.length+' 件，請你眼睇確認）</summary><div class="report-list">'
@@ -492,7 +515,7 @@ return esc(r.name)+' '+ownedCountForRole(r)+'/'+(diaoByChar[r.name]||[]).length;
 }
 var collRole = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
 var allItems = (diaoByChar[collRole.name]||[]).slice();
-// 次級分類件數；該角色冇嘅分類隱藏，揀咗冇嘅分類就自動返「全部」
+// 分類件數；該角色冇嘅分類隱藏，揀咗冇嘅分類就自動返「全部」
 var typeCounts = {};
 allItems.forEach(function(it){ typeCounts[it.type] = (typeCounts[it.type]||0)+1; });
 if(subCat!=='全部' && !typeCounts[subCat]) subCat = '全部';
@@ -559,6 +582,7 @@ renderGrid();
 document.querySelectorAll('.coll-tab').forEach(function(tab){
 tab.addEventListener('click', function(){
 collRoleKey = tab.getAttribute('data-coll-role');
+applyCharColor();
 document.querySelectorAll('.coll-tab').forEach(function(t){ t.classList.toggle('active', t===tab); });
 renderGrid();
 });
@@ -586,6 +610,7 @@ try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.c
 // ===== 底部三分頁（原版 showPage）=====
 function showPage(page){
 currentPage = page;
+document.body.setAttribute('data-page', page);
 document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
 document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active'); });
 var pg = document.getElementById('page-'+page); if(pg) pg.classList.add('active');
