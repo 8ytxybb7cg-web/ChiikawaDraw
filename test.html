@@ -212,7 +212,7 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 /* Jackpot 全屏星星彩帶 */
 .jackpot-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99998}
 /* 老虎機 */
-.slot-machine{position:relative;max-width:340px;margin:0 auto;background:linear-gradient(180deg,#f7c3cd,#e58a9c);border:3px solid #c99a3c;border-radius:22px;padding:14px 34px 16px 14px;box-shadow:inset 0 0 0 2px rgba(255,240,200,.55),0 8px 22px rgba(180,100,110,.3)}
+.slot-machine{position:relative;max-width:340px;margin:0 auto;background:linear-gradient(180deg,#f7c3cd,#e58a9c);border:3px solid #c99a3c;border-radius:22px;padding:14px 42px 16px 14px;box-shadow:inset 0 0 0 2px rgba(255,240,200,.55),0 8px 22px rgba(180,100,110,.3)}
 .slot-title{text-align:center;font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 2px 0 rgba(160,80,95,.55);font-size:17px;margin-bottom:8px}
 .slot-lights{display:flex;justify-content:space-between;padding:0 4px;margin:4px 0}
 .slot-light{width:11px;height:11px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px rgba(255,220,120,.9);animation:slotBlink .7s steps(2,start) infinite}
@@ -223,13 +223,14 @@ body[data-page="collection"] .nav-tab.active{color:var(--char-dark)}
 .slot-strip{will-change:transform}
 .slot-cell{height:112px;display:flex;align-items:center;justify-content:center}
 .slot-cell img{width:96px;height:96px;object-fit:contain}
-.slot-window.spinning .slot-cell img{filter:blur(1.2px)}
+.slot-window.spinning .slot-cell img{filter:blur(2.2px) saturate(1.15);transform:scaleY(1.12)}
 .slot-window.landed{animation:slotLand .45s cubic-bezier(.2,1.8,.4,1)}
 @keyframes slotLand{0%{transform:scale(1.06)}100%{transform:scale(1)}}
-.slot-lever{position:absolute;right:8px;top:64px;width:10px;height:92px;border-radius:6px;background:linear-gradient(90deg,#b8b8b8,#e8e8e8,#a8a8a8);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
-.slot-lever::before{content:'';position:absolute;left:50%;top:-17px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3c0,#d77485);box-shadow:0 3px 7px rgba(0,0,0,.3)}
-.slot-lever::after{content:'';position:absolute;left:50%;bottom:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#8a5a63}
-.slot-machine.pulled .slot-lever{transform:rotate(38deg)}
+.slot-lever{position:absolute;right:9px;top:58px;width:24px;height:128px;border-radius:12px;background:rgba(122,74,82,.35);box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.slot-lever::before{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:6px;margin-left:-3px;border-radius:3px;background:rgba(255,255,255,.35)}
+.slot-lever-knob{position:absolute;left:50%;top:2px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd3dc,#d77485 70%);box-shadow:0 3px 7px rgba(0,0,0,.35),inset 0 -3px 6px rgba(120,40,60,.45);transition:transform .5s cubic-bezier(.55,-0.2,.35,1.25);z-index:2}
+.slot-lever-knob::after{content:'';position:absolute;left:50%;top:22px;width:7px;height:34px;margin-left:-3.5px;border-radius:3px;background:linear-gradient(90deg,#b8b8b8,#f0f0f0,#a8a8a8);z-index:-1}
+.slot-machine.pulled .slot-lever-knob{transform:translateY(96px)}
 .slot-jackpot{display:none;text-align:center;font-size:30px;font-weight:900;letter-spacing:4px;color:#f0b429;text-shadow:0 2px 0 #a86e00,0 0 18px rgba(240,180,41,.75);margin-top:10px}
 .slot-machine.jackpot .slot-jackpot{display:block;animation:jackpotPop .6s cubic-bezier(.2,1.9,.4,1)}
 .slot-machine.jackpot{animation:slotGlow .5s ease-in-out infinite alternate}
@@ -654,7 +655,7 @@ var st = ownedItemIds[it.id];
 var badge = st==='exact' ? '<span class="badge owned">已擁有</span>'
 : st==='fuzzy' ? '<span class="badge fuzzy">疑似已擁有</span>' : '';
 return '<div class="item'+(st ? '' : ' not-owned')+'">'+badge
-+ imgTag(it.img, it.name)
++ imgTag(it.img, it.name, 'loading="eager" decoding="async"')
 + '<div class="nm">'+esc(it.char)+'・'+esc(it.name)+'</div>'
 + '<div class="jan">'+esc(it.type||'')+'・'+(it.jan ? esc(it.jan) : '冇 JAN 編號')+'</div>'
 + '</div>';
@@ -951,7 +952,7 @@ var reduced = reducedMotion();
 // 每格一條長帶：開頭三格各唔同娃，轉動途中隨機娃，最尾一格強制係抽中嗰隻
 var starters = sampleItems(pool, 3, null);
 while(starters.length < 3) starters.push(pool[starters.length % pool.length]);
-var lengths = reduced ? [4,5,6] : [16,22,28];
+var lengths = reduced ? [4,5,6] : [36,48,60];
 var strips = lengths.map(function(len, reel){
 var seq = [starters[reel]];
 for(var i=1;i<len-1;i++){
@@ -977,7 +978,7 @@ return '<div class="slot-window" data-reel="'+reel+'"><div class="slot-strip">'
 + '</div>'
 + '<div class="slot-lights">' + lights + '</div>'
 + '<div class="slot-jackpot">🎰 JACKPOT 🎰</div>'
-+ '<div class="slot-lever"></div>'
++ '<div class="slot-lever"><div class="slot-lever-knob"></div></div>'
 + '</div>'
 + '<div class="draw-caption" id="slot-caption">拉桿喇…（撳一下可以快啲停）</div>');
 var machine = document.getElementById('slot-machine');
@@ -1026,11 +1027,11 @@ windows.forEach(function(win, reel){
 var strip = win.querySelector('.slot-strip');
 var dist = (strips[reel].length - 1) * CELL;
 win.classList.add('spinning');
-strip.style.transition = 'transform ' + (reduced ? 350 + reel*180 : 1450 + reel*700) + 'ms cubic-bezier(.12,.82,.18,1.04)';
+strip.style.transition = 'transform ' + (reduced ? 350 + reel*180 : 1500 + reel*650) + 'ms cubic-bezier(.05,.75,.12,1.02)';
 requestAnimationFrame(function(){ requestAnimationFrame(function(){
 strip.style.transform = 'translateY(-' + dist + 'px)';
 }); });
-drawLater(function(){ landReel(reel); }, reduced ? 420 + reel*180 : 1520 + reel*700);
+drawLater(function(){ landReel(reel); }, reduced ? 420 + reel*180 : 1570 + reel*650);
 });
 if(caption) caption.textContent = '轉緊轉緊…邊隻會中獎呢 ✨';
 }, reduced ? 60 : 350);
