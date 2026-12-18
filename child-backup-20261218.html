@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Chiikawa Collection Child</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --tab-color: #d77485; --accent-soft: #fdf0f2; --warm: #f9f0e8; --border: #ede0d8; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background: transparent;
+      margin: 0; padding: 0 0 60px;
+      color: #3d2f2f;
+      overflow-x: hidden;
+    }
+
+    /* Loading */
+    .loading-container {
+      margin-top: 60px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: #a07070; font-size: 13px;
+    }
+    .loading-icon {
+      width: 50px; height: 50px; object-fit: contain;
+      animation: bounce 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+    /* Card Container */
+    #card-container {
+      max-width: 1200px; margin: 0 auto; padding: 10px;
+    }
+
+    /* Grid */
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 10px; justify-items: center;
+    }
+
+    /* Card */
+    .card {
+      width: 100%; max-width: 120px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid var(--border);
+      position: relative; text-align: center; padding-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(180,100,110,0.07);
+      cursor: pointer; overflow: hidden;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .card:active { transform: scale(0.96); }
+    .card.owned {
+      border-color: var(--tab-color);
+      background: var(--accent-soft, #fdf0f2);
+      box-shadow: 0 4px 14px rgba(215,116,133,0.18);
+    }
+    .card img {
+      width: 100%; aspect-ratio: 1; object-fit: contain;
+      padding: 8px; box-sizing: border-box;
+      transition: opacity 0.2s;
+    }
+    .card.not-owned img { opacity: 0.45; filter: grayscale(30%); }
+
+    .card .name {
+      margin: 2px 6px 4px;
+      font-size: 11px; font-weight: 600; line-height: 1.4;
+      min-height: 28px; display: flex; align-items: center; justify-content: center;
+      color: #3d2f2f;
+    }
+
+    /* Owned toggle button */
+    .owned-btn {
+      position: absolute; top: 6px; right: 6px;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--tab-color);
+      background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; transition: background 0.2s, transform 0.15s;
+      z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .owned-btn:active { transform: scale(0.88); }
+    .card.owned .owned-btn { background: var(--tab-color); }
+
+    /* Not owned label */
+    .not-owned-label {
+      font-size: 10px; color: #bbb; font-weight: 500;
+      margin-bottom: 2px; display: block;
+    }
+    .card.owned .not-owned-label { display: none; }
+    .owned-label {
+      font-size: 10px; color: var(--tab-color); font-weight: 700;
+      margin-bottom: 2px; display: none;
+    }
+    .card.owned .owned-label { display: block; }
+
+    /* Search highlight */
+    .card.search-hide { display: none; }
+    .card.search-match { border-color: var(--tab-color); }
+
+    /* Empty state */
+    .empty-note {
+      text-align: center; padding: 40px 20px;
+      color: #b09090; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loading-msg" class="loading-container">
+    <img id="loading-img" src="" alt="Loading" class="loading-icon" />
+    <div>讀取中…</div>
+  </div>
+
+  <div id="card-container"></div>
+
+<script>
+const SUPABASE_URL = 'https://myrhatzdypiwwgmmfbuw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_bnnah-2fsCaQnKZDoKNJQw_NuYQVvKi';
+
+// ── NEW Google Sheet ──
+const SHEET_ID   = "19Eoo2ETGNSuVhAb5jWIB_6bUtPHLAod3zpiEeS-GbLg";
+const SHEET_NAME = "工作表1";
+
+let sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+// sheetKey is now the exact string in the 角色 column of the new sheet
+const ROLE_CONFIGS = {
+  "chii":      { name:"吉伊",   sheetKey:"吉伊",   sbPrefix:"吉伊",   configKey:"visible_categories_chii",   color:"#d77485", loadImg:"https://i.postimg.cc/ncqjRJ9S/icon001.png" },
+  "hachi":     { name:"小八",   sheetKey:"小八",   sbPrefix:"小八",   configKey:"visible_categories_hachi",  color:"#6293b8", loadImg:"https://i.postimg.cc/Ss5kqJ3L/icon002.png" },
+  "usagi":     { name:"兔兔",   sheetKey:"兔兔",   sbPrefix:"兔兔",   configKey:"visible_categories",        color:"#f9be3c", loadImg:"https://i.postimg.cc/QdbBDJbp/icon003.png" },
+  "momo":      { name:"小桃",   sheetKey:"小桃",   sbPrefix:"小桃",   configKey:"visible_categories_others", color:"#838BC2", loadImg:"https://i.postimg.cc/rwcd7PSV/icon016.png" },
+  "furu":      { name:"古本",   sheetKey:"古本",   sbPrefix:"古本",   configKey:"visible_categories_others", color:"#eb9e97", loadImg:"https://i.postimg.cc/2jsL76yB/icon008.png" },
+  "master":    { name:"師傅",   sheetKey:"師傅",   sbPrefix:"師傅",   configKey:"visible_categories_others", color:"#CCAFA5", loadImg:"https://i.postimg.cc/y8vNtY1j/icon005.png" },
+  "kuri":      { name:"栗子",   sheetKey:"栗子",   sbPrefix:"栗子",   configKey:"visible_categories_kuri",   color:"#94C973", loadImg:"https://i.postimg.cc/mD0kjXLG/icon006.png" },
+  "shisa":     { name:"風獅",   sheetKey:"風獅",   sbPrefix:"風獅",   configKey:"visible_categories_shisa",  color:"#FBAA60", loadImg:"https://i.postimg.cc/Ghn9s5gF/icon007.png" },
+  "jokebear":  { name:"大舅",   sheetKey:"大舅",   sbPrefix:"大舅",   configKey:"visible_categories_others", color:"#eca4b1", loadImg:"https://i.postimg.cc/gkDtxspX/icon.png" },
+  "korokke":   { name:"可樂餅", sheetKey:"可樂餅", sbPrefix:"可樂餅", configKey:"visible_categories_others", color:"#FBAA60", loadImg:"https://i.postimg.cc/HkkZXMWS/icon.png" },
+  "others":    { name:"其他",   sheetKey:"其他",   sbPrefix:"其他",   configKey:"visible_categories_others", color:"#45818e", loadImg:"https://i.postimg.cc/PqVPpf0J/icon009.png" }
+};
+
+let currentRole = "chii";
+let currentConfig = ROLE_CONFIGS["chii"];
+let globalItems = [];
+let ownedItems = new Set();
+let supabaseOverrides = {};
+
+function init() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const roleParam = urlParams.get('role');
+  if (roleParam && ROLE_CONFIGS[roleParam]) {
+    currentRole = roleParam;
+    currentConfig = ROLE_CONFIGS[roleParam];
+  }
+  document.documentElement.style.setProperty('--tab-color', currentConfig.color);
+  document.documentElement.style.setProperty('--accent-soft', currentConfig.color + '22');
+  document.getElementById("loading-img").src = currentConfig.loadImg;
+  loadData();
+  window.parent.postMessage({ type: 'childReady' }, '*');
+}
+
+window.addEventListener('message', function(e) {
+  if (!e.data) return;
+
+  if (e.data.type === 'scrollTo') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (e.data.type === 'ownedSet') {
+    ownedItems = new Set(e.data.owned || []);
+    renderCards();
+  }
+  if (e.data.type === 'search') {
+    doSearch(e.data.query || '');
+  }
+});
+
+async function loadData() {
+  try {
+    supabaseOverrides = {};
+
+    // Load Supabase item overrides (status flags etc.)
+    if (sbClient) {
+      const { data: items } = await sbClient.from('chiikawa_data').select('*');
+      items?.forEach(row => { supabaseOverrides[row.item_name] = row; });
+    }
+
+    // Fetch new sheet — 3 columns: 角色 | 名稱 | 圖片
+    const sheetRes = await fetch(
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`
+    ).then(r => r.text());
+    const json = JSON.parse(sheetRes.substr(47).slice(0,-2));
+    const rows = json.table.rows || [];
+
+    globalItems = rows.map(row => {
+      const roleField = (row.c[0]?.v || "").trim(); // 角色 — exact match
+      const itemName  = (row.c[1]?.v || "").trim(); // 名稱
+      const imgUrl    = (row.c[2]?.v || "https://i.postimg.cc/bv5xRs04/image.png").trim(); // 圖片
+
+      if (!itemName || roleField !== currentConfig.sheetKey) return null;
+
+      // ── Bug Fix #1 ──
+      // Always construct dbKey as sbPrefix + itemName (role-scoped).
+      // NEVER fall back to bare itemName as dbKey, because different roles share
+      // the same item names (e.g. 餐廳 exists for 吉伊, 兔兔, 小桃, etc.).
+      // Using bare itemName would cause Supabase overrides from another role's
+      // identically-named item to be applied here, and worse, would produce
+      // duplicate dbKeys across roles, hiding cards from their correct role page.
+      const fullKey = currentConfig.sbPrefix + itemName;
+
+      // Look up Supabase status override by full role-scoped key only.
+      // If not found, also try bare itemName as a legacy fallback for status only
+      // (but NEVER use bare itemName as the card's dbKey).
+      const sbData = supabaseOverrides[fullKey] || supabaseOverrides[itemName] || null;
+
+      return {
+        dbKey:  fullKey,          // always role-scoped — guarantees uniqueness
+        name:   itemName,
+        img:    imgUrl,
+        status: sbData?.status || "現貨",
+      };
+    }).filter(i => i !== null);
+
+    document.getElementById("loading-msg").style.display = 'none';
+    renderCards();
+
+    // No category sections in new sheet — send empty array so parent sub-nav stays hidden
+    window.parent.postMessage({ type: 'categories', data: [] }, '*');
+
+    // Report total count to parent
+    window.parent.postMessage({ type: 'totalCount', count: globalItems.length }, '*');
+
+  } catch (e) {
+    console.error(e);
+    const loadingDiv = document.querySelector("#loading-msg div");
+    if (loadingDiv) loadingDiv.innerText = "載入失敗，請稍後重試";
+  }
+}
+
+function renderCards() {
+  const container = document.getElementById("card-container");
+  container.innerHTML = "";
+
+  const items = globalItems.filter(i => !i.status.includes("不顯示"));
+
+  if (items.length === 0) {
+    container.innerHTML = '<div class="empty-note">沒有項目</div>';
+    setTimeout(sendHeight, 100);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "group-grid";
+
+  items.forEach(item => {
+    const isOwned = ownedItems.has(item.dbKey);
+    const card = document.createElement("div");
+    card.className = `card ${isOwned ? 'owned' : 'not-owned'}`;
+    card.dataset.key  = item.dbKey;
+    card.dataset.name = item.name;
+    card.innerHTML = `
+      <button class="owned-btn" onclick="event.stopPropagation(); toggleOwned('${item.dbKey}', '${escHtml(item.img)}', '${escHtml(item.name)}')">
+        ${isOwned ? '♥' : '♡'}
+      </button>
+      <img src="${item.img}" loading="lazy" alt="${escHtml(item.name)}">
+      <div class="name">${item.name}</div>
+      <span class="owned-label">✓ 已擁有</span>
+      <span class="not-owned-label">未擁有</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  container.appendChild(grid);
+  setTimeout(sendHeight, 100);
+}
+
+function toggleOwned(dbKey, img, name) {
+  window.parent.postMessage({
+    type:    'toggleOwned',
+    dbKey:   dbKey,
+    img:     img,
+    name:    name,
+    roleKey: currentRole
+  }, '*');
+}
+
+function doSearch(query) {
+  const q = query.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    if (!q) {
+      card.classList.remove('search-hide', 'search-match');
+    } else if (card.dataset.name.toLowerCase().includes(q)) {
+      card.classList.remove('search-hide');
+      card.classList.add('search-match');
+    } else {
+      card.classList.add('search-hide');
+      card.classList.remove('search-match');
+    }
+  });
+}
+
+function escHtml(s) {
+  return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+}
+
+function sendHeight() {
+  window.parent.postMessage({ height: document.body.scrollHeight + 20 }, '*');
+}
+
+window.addEventListener('resize', sendHeight);
+window.addEventListener('load', sendHeight);
+
+init();
+</script>
+</body>
+</html>
