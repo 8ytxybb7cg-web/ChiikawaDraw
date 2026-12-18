@@ -223,6 +223,28 @@ var m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padSta
 return d.getFullYear() + '-' + m + '-' + day;
 }
 
+// 圖片修復：jiwu 資料入面 jiwusales.github.io/imgh/... 嗰啲連結回 404（佢自己頁面係改寫去 CDN 先載入到）；
+// 同一檔案喺 raw.githubusercontent.com 正常，所以載入前改寫主機名，失敗再試 jsDelivr，最後用 icon 做後備圖。
+function imgSrc(u){
+u = String(u||'').trim().split(/\s+/)[0] || '';
+return u.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/(.+)$/, 'https://raw.githubusercontent.com/$1/$2/main/$3');
+}
+function imgFallback(el){
+var step = parseInt(el.getAttribute('data-img-step')||'0', 10);
+var src = el.getAttribute('src') || '';
+if(step===0){
+var m = src.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+if(m){ el.setAttribute('data-img-step','1'); el.src = 'https://cdn.jsdelivr.net/gh/'+m[1]+'/'+m[2]+'@'+m[3]+'/'+m[4]; return; }
+}
+el.onerror = null;
+el.setAttribute('data-img-step','2');
+el.src = 'icon.png';
+el.style.opacity = '0.5';
+}
+function imgTag(url, alt, extra){
+return '<img '+(extra||'')+' loading="lazy" src="'+esc(imgSrc(url))+'" alt="'+esc(alt||'')+'" onerror="imgFallback(this)">';
+}
+
 function parseJiwu(json, role){
 var rows = (json.table && json.table.rows) || [];
 var items = [];
@@ -349,7 +371,7 @@ html += '<div class="section-card"><div class="section-card-title">最近掛件�
 if(recent.length){
 html += '<div class="recent-list">' + recent.map(function(h){
 var d = new Date(h.date+'T00:00:00');
-return '<div class="recent-item"><img src="'+esc(historyImg(h))+'" alt="'+esc(h.item_name||'')+'" onerror="this.style.opacity=0.15">'
+return '<div class="recent-item">'+imgTag(historyImg(h), h.item_name||'')
 + '<div class="recent-item-date">'+(d.getMonth()+1)+'/'+d.getDate()+'</div></div>';
 }).join('') + '</div>';
 }else{
@@ -459,7 +481,7 @@ var st = ownedItemIds[it.id];
 var badge = st==='exact' ? '<span class="badge owned">已擁有</span>'
 : st==='fuzzy' ? '<span class="badge fuzzy">疑似已擁有</span>' : '';
 return '<div class="item'+(st ? '' : ' not-owned')+'">'+badge
-+ '<img loading="lazy" src="'+esc(it.img)+'" alt="'+esc(it.name)+'" onerror="this.style.opacity=0.15">'
++ imgTag(it.img, it.name)
 + '<div class="nm">'+esc(it.char)+'・'+esc(it.name)+'</div>'
 + '<div class="jan">'+(it.jan ? esc(it.jan) : '冇 JAN 編號')+'</div>'
 + '</div>';
@@ -508,7 +530,7 @@ var box = document.getElementById('draw-result');
 if(!pool.length){ box.style.display='block'; box.innerHTML='<div class="dn">揀咗嘅角色入面未有對到嘅已擁有吊娃</div>'; return; }
 var pick = pool[Math.floor(Math.random()*pool.length)];
 box.style.display='block';
-box.innerHTML = '<img src="'+esc(pick.img)+'" alt="'+esc(pick.name)+'">'
+box.innerHTML = imgTag(pick.img, pick.name)
 + '<div class="dn">'+esc(pick.char)+'・'+esc(pick.name)+'</div>'
 + '<div class="draw-note">喺 '+pool.length+' 件準確對到嘅已擁有吊娃入面抽（測試，唔儲存）</div>';
 try{ localStorage.setItem('chiikawa_test_last_draw', JSON.stringify({char:pick.char,name:pick.name,at:new Date().toISOString()})); }catch(e){}
@@ -557,7 +579,7 @@ var entry = historyEntries.filter(function(h){ return h.date===ds; })[0];
 if(entry){
 html += '<div class="cal-cell has-entry'+(isToday?' today':'')+'" onclick="openCalModal(\''+ds+'\')">'
 + '<div class="cal-date">'+d+'</div>'
-+ '<img src="'+esc(historyImg(entry))+'" alt="'+esc(entry.item_name||'')+'" onerror="this.style.opacity=0.15"></div>';
++ imgTag(historyImg(entry), entry.item_name||'') + '</div>';
 }else{
 html += '<div class="cal-cell'+(isToday?' today':'')+'"><div class="cal-date">'+d+'</div></div>';
 }
@@ -573,7 +595,11 @@ renderCalendar();
 function openCalModal(dateString){
 var entry = historyEntries.filter(function(h){ return h.date===dateString; })[0];
 if(!entry) return;
-document.getElementById('cal-modal-img').src = historyImg(entry);
+var modalImg = document.getElementById('cal-modal-img');
+modalImg.onerror = function(){ imgFallback(modalImg); };
+modalImg.removeAttribute('data-img-step');
+modalImg.style.opacity = '';
+modalImg.src = imgSrc(historyImg(entry));
 document.getElementById('cal-modal-name').textContent = entry.item_name || entry.item_key || '';
 var d = new Date(dateString+'T00:00:00');
 document.getElementById('cal-modal-date').textContent = d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
