@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#f4a9b8">
-<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑、JIWU自嘲熊圖鑑同 JIWU代購目錄，顯示吊娃加地區限定等已擁有件">
+<meta name="description" content="Chiikawa 掛件收藏測試版：目錄資料來自 JIWU寶寶圖鑑、JIWU自嘲熊圖鑑同 JIWU代購目錄，Chiikawa 角色顯示吊娃、地區、台、韓、港、中分類，大舅同可樂餅維持現狀">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
 :root{
@@ -95,6 +95,11 @@ footer a{color:var(--accent)}
 .collection-tabs::-webkit-scrollbar{display:none}
 .coll-tab{flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--text-soft);background:var(--white);transition:all .2s;font-family:inherit}
 .coll-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subcat-row{display:flex;gap:6px;padding:8px 0 2px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.subcat-row::-webkit-scrollbar{display:none}
+.subcat-label{flex-shrink:0;font-size:11px;color:var(--text-soft);font-weight:700;letter-spacing:1px}
+.subcat-chip{flex-shrink:0;padding:4px 11px;border-radius:16px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--text-soft);background:var(--warm);font-family:inherit}
+.subcat-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-light)}
 .coll-count{margin:12px 16px;font-size:11.5px;color:var(--text-soft);text-align:center}
 /* ===== 原版 recent ===== */
 .section-card{margin:0 16px 16px;background:var(--white);border-radius:16px;padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow)}
@@ -211,7 +216,7 @@ var MENU_SNAPSHOT = [
 ];
 
 var catalogue = {};  // 角色名 -> [全部類型 items]（畀對數報告用）
-var diaoByChar = {}; // 角色名 -> [目錄 items：吊娃＋加返嘅地區限定等已擁有件]
+var diaoByChar = {}; // 角色名 -> [測試目錄 items：Chiikawa 角色＝吊娃/地區/台/韓/港/中＋精確加返件；大舅/可樂餅維持吊娃＋精確加返件]
 var ownedKeys = [];  // Supabase item_key 清單
 var historyDates = []; // Supabase 抽選紀錄日期（只讀，計連續天數）
 var historyEntries = []; // 完整抽選紀錄（月曆/最近紀錄，只讀）
@@ -225,6 +230,10 @@ var ownedItemIds = {}; // item.id -> 'exact' | 'fuzzy'
 var selectedRoles = {}; // key -> true（多選，預設全選，同原版一樣）
 ROLES.forEach(function(r){ selectedRoles[r.key] = true; });
 var filterMode = 'all'; // all | owned | notowned
+// 次級分類（測試）：Chiikawa 角色目錄包吊娃＋地區／台／韓／港／中；大舅、可樂餅（nagano）維持現狀唔擴充
+var SUBCATS = ['全部','吊娃','地區','台','韓','港','中'];
+var REGIONAL_TYPES = {'吊娃':1,'地區':1,'台':1,'韓':1,'港':1,'中':1};
+var subCat = '全部';
 var searchText = '';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -351,7 +360,7 @@ var app = document.getElementById('app');
 var matchedOwned = matchExact.length + matchFuzzy.length;
 var html = '<div class="page'+(currentPage==='home' ? ' active' : '')+'" id="page-home">'
 + '<div class="hero"><h1>吊娃圖鑑測試版 🎀</h1>'
-+ '<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，顯示「吊娃」加地區限定等已擁有件；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>'
++ '<p>目錄直接讀 JIWU寶寶圖鑑＋JIWU自嘲熊圖鑑資料，Chiikawa 角色顯示「吊娃、地區、台、韓、港、中」分類，大舅同可樂餅維持現狀；<br>已擁有狀態讀你現有收藏紀錄（只讀，唔會改任何資料）。</p>'
 + (updatedLine ? '<p style="margin-top:6px">'+esc(updatedLine)+'</p>' : '')
 + '</div>';
 
@@ -361,7 +370,7 @@ html += '<div class="stats-bar">'
 + '<div class="stat-item"><div class="stat-num">'+totalDiaoRows()+'</div><div class="stat-label">圖鑑總數</div></div>'
 + '<div class="stat-item"><div class="stat-num">'+calcStreak()+'</div><div class="stat-label">連續天數</div></div>'
 + '</div>'
-+ '<div class="stats-note">測試版「已擁有」只計對到目錄嘅收藏（準確 '+matchExact.length+' ＋ 疑似 '+matchFuzzy.length+'，你收藏總數 '+ownedKeys.length+' 件）；<br>「圖鑑總數」係目錄行數（吊娃加地區限定等加返嘅件，'+uniqueJanCount()+' 個 JAN，套裝會喺多個角色重覆出現）。</div>';
++ '<div class="stats-note">測試版「已擁有」只計對到目錄嘅收藏（準確 '+matchExact.length+' ＋ 疑似 '+matchFuzzy.length+'，你收藏總數 '+ownedKeys.length+' 件）；<br>「圖鑑總數」係測試版目錄行數（Chiikawa 角色吊娃/地區/台/韓/港/中全部分類，大舅/可樂餅維持現狀，'+uniqueJanCount()+' 個 JAN，套裝會喺多個角色重覆出現）。</div>';
 
 // 角色篩選（多選）：小可愛圓形圖（原版設計）
 html += '<div class="role-filter-section">'
@@ -406,6 +415,9 @@ html += '<div class="page'+(currentPage==='collection' ? ' active' : '')+'" id="
 + ROLES.map(function(r){
 return '<button class="coll-tab'+(collRoleKey===r.key ? ' active' : '')+'" data-coll-role="'+r.key+'">'+esc(r.name)+'</button>';
 }).join('')
++ '</div>'
++ '<div class="subcat-row" id="subcat-row"><span class="subcat-label">次級分類</span>'
++ SUBCATS.map(function(t){ return '<button class="subcat-chip'+(subCat===t ? ' active' : '')+'" data-subcat="'+t+'">'+t+'</button>'; }).join('')
 + '</div></div>'
 + '<div class="coll-count" id="coll-count"></div>';
 
@@ -426,7 +438,7 @@ html += '<div class="card" style="margin-top:16px"><h2>對數報告 📋</h2>'
 + '<p>你收藏共 <b>'+ownedKeys.length+'</b> 件：準確對到 <b>'+matchExact.length+'</b> 件、疑似對到 <b>'+matchFuzzy.length+'</b> 件、對唔到 <b>'+matchUnmatched.length+'</b> 件。</p>'
 + '<p>大舅（自嘲熊）已經加返，用 JIWU自嘲熊圖鑑「白熊」吊娃目錄：你 '+bearOwned+' 件大舅收藏入面準確對到 <b>'+bearExact+'</b> 件'
 + (bearOwned-bearExact>0 ? '，剩低 '+(bearOwned-bearExact)+' 件喺下面對唔到名單入面' : '')+'。可樂餅都用返自嘲熊圖鑑嗰邊嘅吊娃目錄。</p>'
-+ '<p>之前「jiwu 有但唔係吊娃分類」嗰 29 件（港／台／韓／中／地區限定等）已經加返入目錄；另外喺 JIWU代購目錄（jiwu_menu）搵到 8 件圖鑑冇嘅已擁有吊娃（地區機長、討伐景品、蛙鏡、魔法系列四件、爺爺管理員），用快照加咗入嚟。剩低對唔到嘅 <b>'+matchUnmatched.length+'</b> 件，喺寶寶圖鑑、自嘲熊圖鑑同代購目錄都搵唔到精確對應。</p>';
++ '<p>測試版而家每個 Chiikawa 角色都加入「吊娃、地區、台、韓、港、中」全部分類（收藏圖鑑有次級分類篩選），之前精確加返嗰 29 件已包喺入面唔重覆；大舅同可樂餅維持現狀，冇擴充地區分類。另外喺 JIWU代購目錄（jiwu_menu）搵到 8 件圖鑑冇嘅已擁有吊娃（地區機長、討伐景品、蛙鏡、魔法系列四件、爺爺管理員），用快照加咗入嚟。剩低對唔到嘅 <b>'+matchUnmatched.length+'</b> 件，喺寶寶圖鑑、自嘲熊圖鑑同代購目錄都搵唔到精確對應。</p>';
 
 if(matchFuzzy.length){
 html += '<details><summary>疑似對到（'+matchFuzzy.length+' 件，請你眼睇確認）</summary><div class="report-list">'
@@ -479,9 +491,21 @@ return esc(r.name)+' '+ownedCountForRole(r)+'/'+(diaoByChar[r.name]||[]).length;
 }).join('・');
 }
 var collRole = ROLES.filter(function(r){ return r.key===collRoleKey; })[0] || ROLES[0];
-var items = (diaoByChar[collRole.name]||[]).slice();
+var allItems = (diaoByChar[collRole.name]||[]).slice();
+// 次級分類件數；該角色冇嘅分類隱藏，揀咗冇嘅分類就自動返「全部」
+var typeCounts = {};
+allItems.forEach(function(it){ typeCounts[it.type] = (typeCounts[it.type]||0)+1; });
+if(subCat!=='全部' && !typeCounts[subCat]) subCat = '全部';
+document.querySelectorAll('.subcat-chip').forEach(function(chip){
+var t = chip.getAttribute('data-subcat');
+var n = t==='全部' ? allItems.length : (typeCounts[t]||0);
+chip.style.display = n ? '' : 'none';
+chip.textContent = t+' '+n;
+chip.classList.toggle('active', subCat===t);
+});
+var items = subCat==='全部' ? allItems : allItems.filter(function(it){ return it.type===subCat; });
 var cc = document.getElementById('coll-count');
-if(cc) cc.textContent = collRole.name+'目錄 '+items.length+' 件・已擁有 '+ownedCountForRole(collRole)+' 件';
+if(cc) cc.textContent = collRole.name+'目錄 '+allItems.length+' 件'+(subCat==='全部' ? '' : '・'+subCat+' '+items.length+' 件')+'・已擁有 '+ownedCountForRole(collRole)+' 件';
 if(filterMode==='owned') items = items.filter(function(it){ return ownedItemIds[it.id]; });
 if(filterMode==='notowned') items = items.filter(function(it){ return !ownedItemIds[it.id]; });
 if(searchText){
@@ -499,7 +523,7 @@ var badge = st==='exact' ? '<span class="badge owned">已擁有</span>'
 return '<div class="item'+(st ? '' : ' not-owned')+'">'+badge
 + imgTag(it.img, it.name)
 + '<div class="nm">'+esc(it.char)+'・'+esc(it.name)+'</div>'
-+ '<div class="jan">'+(it.jan ? esc(it.jan) : '冇 JAN 編號')+'</div>'
++ '<div class="jan">'+esc(it.type||'')+'・'+(it.jan ? esc(it.jan) : '冇 JAN 編號')+'</div>'
 + '</div>';
 }).join('') + '</div>';
 }
@@ -523,6 +547,12 @@ document.querySelectorAll('.chip[data-filter]').forEach(function(btn){
 btn.addEventListener('click', function(){
 filterMode = btn.getAttribute('data-filter');
 document.querySelectorAll('.chip[data-filter]').forEach(function(b){ b.classList.toggle('active', b===btn); });
+renderGrid();
+});
+});
+document.querySelectorAll('.subcat-chip').forEach(function(chip){
+chip.addEventListener('click', function(){
+subCat = chip.getAttribute('data-subcat');
 renderGrid();
 });
 });
@@ -665,7 +695,9 @@ updatedLine = parts.join('・');
 
 ROLES.forEach(function(role){
 diaoByChar[role.name] = (catalogue[role.name]||[]).filter(function(it){
-return it.type === '吊娃' || EXTRA_OWNED[role.name+'|'+it.type+'|'+it.name];
+if(EXTRA_OWNED[role.name+'|'+it.type+'|'+it.name]) return true;
+if(role.src === 'nagano') return it.type === '吊娃'; // 大舅、可樂餅維持現狀
+return !!REGIONAL_TYPES[it.type];
 });
 });
 MENU_SNAPSHOT.forEach(function(m){
